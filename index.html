@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CineWorldSinhala</title>
 
 <style>
@@ -102,9 +101,11 @@ nav a{
   margin-top:12px;
   font-size:16px;
 }
+
 #searchSection[hidden]{
   display:none !important;
 }
+
 section{
   padding:15px;
 }
@@ -115,6 +116,8 @@ h2{
   padding-left:10px;
   margin-bottom:15px;
 }
+
+/* PC - 5 POSTERS PER ROW */
 
 .movies{
   display:grid;
@@ -155,6 +158,8 @@ footer{
   margin-top:20px;
   color:#9db9de;
 }
+
+/* MOBILE - 4 POSTERS PER ROW */
 
 @media(max-width:600px){
 
@@ -206,7 +211,9 @@ footer{
 <body>
 
 <header>
-  <div class="logo">CINEWORLD<span>SINHALA</span></div>
+  <div class="logo">
+    CINEWORLD<span>SINHALA</span>
+  </div>
 
   <nav>
     <a href="index.html">Home</a>
@@ -237,7 +244,6 @@ footer{
 
 <section id="movies">
   <h2>🔥 Latest Movies</h2>
-
   <div class="movies" id="movieGrid"></div>
 </section>
 
@@ -250,9 +256,8 @@ footer{
   © 2026 CineWorldSinhala
 </footer>
 
-
-
 <script>
+
 const movies = [
   {
     title:"The Nun",
@@ -273,6 +278,21 @@ const movies = [
     title:"Redeeming Love",
     poster:"redeeminglove.jpg",
     page:"redeeming-love.html"
+  },
+  {
+    title:"CTTS 2026",
+    poster:"ctts2026-jpg",
+    page:"#"
+  },
+  {
+    title:"Avengers Doomsday",
+    poster:"avengers-doomsday.jpg",
+    page:"#"
+  },
+  {
+    title:"Jumanji 3",
+    poster:"Jumanji-3.jpg",
+    page:"#"
   }
 ];
 
@@ -282,9 +302,11 @@ const searchSection = document.getElementById("searchSection");
 const search = document.getElementById("search");
 
 function showMovies(list, container){
+
   container.innerHTML = "";
 
   list.forEach(movie=>{
+
     const card = document.createElement("a");
     card.className = "movie";
     card.href = movie.page;
@@ -295,6 +317,7 @@ function showMovies(list, container){
     `;
 
     container.appendChild(card);
+
   });
 
   if(list.length === 0){
@@ -303,6 +326,7 @@ function showMovies(list, container){
 }
 
 search.addEventListener("input",function(){
+
   const value = this.value.trim().toLowerCase();
 
   searchSection.hidden = value === "";
@@ -312,12 +336,12 @@ search.addEventListener("input",function(){
   );
 
   showMovies(filtered, searchGrid);
+
 });
 
 showMovies(movies, grid);
-</script>
-  
 
+</script>
 
 </body>
 </html>
