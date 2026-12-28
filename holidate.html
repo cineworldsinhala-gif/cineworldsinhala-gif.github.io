@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Holidate (2020) | CineWorldSinhala</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:#031638;
+  color:white;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+header{
+  background:#071329;
+  padding:15px;
+  text-align:center;
+  border-bottom:2px solid #2585ff;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  color:#2585ff;
+  font-size:24px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.logo span{
+  color:white;
+}
+
+.banner{
+  height:300px;
+  background:
+  linear-gradient(transparent,#031638),
+  url('holidate-banner.jpg') center/cover;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:15px;
+}
+
+/* MOVIE HEADER */
+
+.movie-header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+/* 18+ AGE BADGE */
+
+.age-badge{
+  display:table;
+  background:linear-gradient(135deg,#ff3333,#b00000);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  padding:5px 16px;
+  border-radius:7px;
+  border:1px solid #ff6666;
+  margin:0 auto 12px;
+  box-shadow:0 3px 10px rgba(255,0,0,0.3);
+}
+
+.poster{
+  width:180px;
+  max-width:65%;
+  border-radius:12px;
+  border:2px solid #2585ff;
+}
+
+h1{
+  color:white;
+  margin-top:10px;
+  font-size:30px;
+}
+
+h2{
+  color:#2585ff;
+  font-size:22px;
+  margin-bottom:12px;
+}
+
+.story{
+  color:white;
+  margin-bottom:25px;
+  text-align:justify;
+}
+
+/* INFORMATION BOX */
+
+.info-box{
+  background:#102b50;
+  border:1px solid #2585ff;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:20px;
+}
+
+.info-box p{
+  margin:8px 0;
+  color:white;
+}
+
+/* DOWNLOAD BOX */
+
+.download-box{
+  background:linear-gradient(145deg,#102b50,#071a38);
+  border:1px solid #2585ff;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px rgba(0,0,0,0.25);
+}
+
+.download-box h2{
+  color:white;
+  text-align:center;
+  padding-bottom:12px;
+  border-bottom:1px solid #2585ff;
+  margin-bottom:15px;
+}
+
+.download-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:#2585ff;
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  padding:15px;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:12px;
+  transition:0.2s;
+}
+
+.download-btn:hover{
+  background:#1266d5;
+  transform:translateY(-2px);
+}
+
+.download{
+  display:block;
+  text-align:center;
+  background:#2585ff;
+  color:white;
+  padding:15px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.download:hover{
+  background:#1266d5;
+}
+
+/* VIDEO PLAYERS */
+
+.player{
+  margin-top:20px;
+}
+
+.player h3{
+  color:white;
+  margin-bottom:10px;
+}
+
+iframe{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:10px;
+  background:#071329;
+}
+
+/* HOME BUTTON */
+
+.home{
+  display:block;
+  text-align:center;
+  background:#102b50;
+  border:1px solid #2585ff;
+  color:white;
+  padding:12px;
+  border-radius:8px;
+  text-decoration:none;
+}
+
+.home:hover{
+  background:#2585ff;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#9db9de;
+  background:#071329;
+  margin-top:20px;
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width:600px){
+
+  .banner{
+    height:180px;
+  }
+
+  .container{
+    padding:12px;
+  }
+
+  h1{
+    font-size:24px;
+  }
+
+  h2{
+    font-size:19px;
+  }
+
+  .info-box{
+    padding:12px;
+  }
+
+  .logo{
+    font-size:20px;
+  }
+
+  .download-box{
+    padding:15px;
+  }
+
+  .download-btn{
+    font-size:15px;
+    padding:13px;
+  }
+
+  .age-badge{
+    font-size:14px;
+    padding:4px 12px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    CINEWORLD<span>SINHALA</span>
+  </a>
+</header>
+
+<div class="banner"></div>
+
+<div class="container">
+
+  <div class="movie-header">
+
+    <div class="age-badge"> 18+</div>
+
+    <img class="poster"
+         src="holidate.jpg"
+         alt="Holidate">
+
+    <h1>Holidate (2020)</h1>
+
+  </div>
+
+  <div class="download-box">
+
+    <h2>📥 Download Links</h2>
+
+    <a class="download-btn"
+       href="https://hubcloud.mov/drive/ty1zhvos3v9dnvc"
+       target="_blank"
+       rel="noopener noreferrer">
+       ⬇ Download 720p
+    </a>
+
+    <a class="download-btn"
+       href="https://hubcloud.mov/drive/mxkekwkiwjbhebi"
+       target="_blank"
+       rel="noopener noreferrer">
+       ⬇ Download 480p
+    </a>
+
+  </div>
+
+  <h2>📖 චිත්‍රපටයේ කතාව</h2>
+
+  <p class="story">
+    නත්තල් ඇතුළු විශේෂ උත්සව දිනවල තනියම කාලය ගත කිරීමට අකමැති ස්ලෝන් සහ ජැක්සන් අහම්බෙන් මුණගැසෙනවා.
+    <br><br>
+    දෙදෙනාම ආදර සම්බන්ධතාවලට කැමැත්තක් නැති නිසා, අවුරුද්ද පුරාම පැවැත්වෙන උත්සව හා විශේෂ අවස්ථාවලදී එකිනෙකාගේ සහකරුවන් ලෙස පෙනී සිටීමට ගිවිසුමකට එළඹෙනවා.
+    <br><br>
+    ඒ අනුව නත්තල්, වැලන්ටයින්, අලුත් අවුරුදු ඇතුළු විවිධ උත්සවවලදී ඔවුන් එකට කාලය ගත කරනවා.
+    <br><br>
+    නමුත් කාලයත් සමඟ මේ මිත්‍රත්වය අතරට සැබෑ ආදරයක් එකතු වෙන්න පටන් ගන්නවා. තමන් ඇති කරගත් ගිවිසුමෙන් ඔබ්බට ගිය හැඟීම්වලට මුහුණ දීමට ඔවුන්ට සිදුවෙනවා.
+  </p>
+
+  <div class="info-box">
+
+    <h2>🎬 චිත්‍රපටයේ විස්තර</h2>
+
+    <p><b>නිකුත් වූ වර්ෂය:</b> 2020</p>
+
+    <p><b>අධ්‍යක්ෂණය:</b> John Whitesell</p>
+
+    <p><b>වර්ගය:</b> Romantic Comedy</p>
+
+    <p><b>ධාවන කාලය:</b> පැය 1 විනාඩි 44</p>
+
+    <p><b>භාෂාව:</b> English</p>
+
+    <p><b>වයස් සීමාව:</b> 18+</p>
+
+  </div>
+
+  <div class="info-box">
+
+    <h2>🎬 Official Trailer</h2>
+
+    <iframe
+      src="https://www.youtube.com/embed/hxaaAoI57fk"
+      title="Holidate Official Trailer"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+  <a class="download"
+     href="https://drive.google.com/file/d/1rWlF1y6G98mKK9DCloGIsa9mYqeWxUrk/view?usp=drivesdk"
+     target="_blank"
+     rel="noopener noreferrer">
+     📥 Subtitles Download
+  </a>
+
+  <div class="info-box">
+
+    <h2>▶ Online Watch</h2>
+
+    <div class="player">
+
+      <h3>Player 1</h3>
+
+      <iframe
+        src="https://bingeapi.st/embed/movie/tt9866072"
+        title="Player 1"
+        allow="fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <div class="player">
+
+      <h3>Player 2</h3>
+
+      <iframe
+        src="https://www.1flow.st/play?id=615665&amp;type=movie&amp;token=hnplKokCEU14SutK"
+        title="Player 2"
+        allow="fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </div>
+
+  <a href="index.html" class="home">
+    🏠 Back to Home
+  </a>
+
+</div>
+
+<footer>
+  © 2026 CineWorldSinhala
+</footer>
+
+</body>
+</html>
