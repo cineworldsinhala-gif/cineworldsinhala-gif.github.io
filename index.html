@@ -275,7 +275,6 @@ function showMovies(list){
 
   list.forEach(movie=>{
     const card = document.createElement("a");
-
     card.className = "movie";
     card.href = movie.page;
 
@@ -294,7 +293,6 @@ function showMovies(list){
 
 document.getElementById("search")
 .addEventListener("input",function(){
-
   const value = this.value.trim().toLowerCase();
 
   const filtered = movies.filter(movie=>
@@ -306,6 +304,7 @@ document.getElementById("search")
 
 showMovies(movies);
 </script>
+
 
 </body>
 </html>
