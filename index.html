@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>CineWorldSinhala</title>
 
 <style>
@@ -52,6 +52,10 @@ nav a{
   font-size:14px;
 }
 
+nav a:hover{
+  color:#2585ff;
+}
+
 .search{
   padding:12px;
 }
@@ -70,9 +74,13 @@ nav a{
 .hero{
   position:relative;
   height:350px;
-  background:
-  linear-gradient(transparent,#031638),
-  url('nun-banner.jpg') center/cover;
+  background-color:#102b50;
+  background-image:
+    linear-gradient(transparent,#031638),
+    url('https://raw.githubusercontent.com/cineworldsinhala-gif/cineworldsinhala-gif.github.io/Posters/nun-banner.jpg');
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
   display:flex;
   align-items:flex-end;
   padding:25px;
@@ -211,6 +219,7 @@ footer{
 <body>
 
 <header>
+
   <div class="logo">
     CINEWORLD<span>SINHALA</span>
   </div>
@@ -220,61 +229,87 @@ footer{
     <a href="#movies">Movies</a>
     <a href="#series">Series</a>
   </nav>
+
 </header>
 
 <div class="search">
-  <input type="search" id="search"
-  placeholder="🔍 Search movies...">
+
+  <input
+    type="search"
+    id="search"
+    placeholder="🔍 Search movies..."
+  >
+
 </div>
 
 <div class="hero" id="hero">
+
   <div>
+
     <span class="tag">FEATURED MOVIE</span>
+
     <h1>The Nun</h1>
+
     <button onclick="location.href='the-nun.html'">
       View Movie
     </button>
+
   </div>
+
 </div>
 
 <section id="searchSection" hidden>
+
   <h2>🔍 Search Results</h2>
+
   <div class="movies" id="searchGrid"></div>
+
 </section>
 
 <section id="movies">
+
   <h2>🔥 Latest Movies</h2>
+
   <div class="movies" id="movieGrid"></div>
+
 </section>
 
 <section id="series">
+
   <h2>📺 TV Series</h2>
+
   <p>Coming soon...</p>
+
 </section>
 
 <footer>
+
   © 2026 CineWorldSinhala
+
 </footer>
 
 <script>
+
+const posterBase =
+"https://raw.githubusercontent.com/cineworldsinhala-gif/cineworldsinhala-gif.github.io/Posters/";
 
 const movies = [
 
 {
   title:"CTTS 2026",
-  poster:"https://raw.githubusercontent.com/cineworldsinhala-gif/cineworldsinhala-gif.github.io/Posters/ctts2026-jpg",
+  poster:posterBase + "ctts2026-jpg",
   page:"#"
 },
 
 {
   title:"Avengers Doomsday",
-  poster:"https://raw.githubusercontent.com/cineworldsinhala-gif/cineworldsinhala-gif.github.io/Posters/avengers-doomsday.jpg",
+  poster:posterBase + "avengers-doomsday.jpg",
   page:"#"
 },
 
 {
   title:"Jumanji 3",
-  poster:"https://raw.githubusercontent.com/cineworldsinhala-gif/cineworldsinhala-gif.github.io/Posters/Jumanji-3.jpg",
+  poster:posterBase + "Jumanji-3.jpg",
   page:"#"
 },
 
@@ -304,31 +339,55 @@ const movies = [
 
 ];
 
-const grid = document.getElementById("movieGrid");
-const searchGrid = document.getElementById("searchGrid");
-const searchSection = document.getElementById("searchSection");
-const search = document.getElementById("search");
-const movieSection = document.getElementById("movies");
-const seriesSection = document.getElementById("series");
-const hero = document.getElementById("hero");
+const grid =
+document.getElementById("movieGrid");
+
+const searchGrid =
+document.getElementById("searchGrid");
+
+const searchSection =
+document.getElementById("searchSection");
+
+const search =
+document.getElementById("search");
+
+const movieSection =
+document.getElementById("movies");
+
+const seriesSection =
+document.getElementById("series");
+
+const hero =
+document.getElementById("hero");
+
 
 function showMovies(list, container){
 
   container.innerHTML = "";
 
   if(list.length === 0){
-    container.textContent = "No movies found.";
+
+    container.textContent =
+    "No movies found.";
+
     return;
+
   }
 
   list.forEach(movie=>{
 
-    const card = document.createElement("a");
+    const card =
+    document.createElement("a");
+
     card.className = "movie";
+
     card.href = movie.page;
 
     card.innerHTML = `
-      <img src="${movie.poster}" alt="${movie.title}">
+      <img
+        src="${movie.poster}"
+        alt="${movie.title}"
+      >
       <p>${movie.title}</p>
     `;
 
@@ -338,27 +397,38 @@ function showMovies(list, container){
 
 }
 
+
 search.addEventListener("input",function(){
 
-  const value = this.value.trim().toLowerCase();
+  const value =
+  this.value.trim().toLowerCase();
 
   searchSection.hidden = value === "";
+
   movieSection.hidden = value !== "";
+
   seriesSection.hidden = value !== "";
+
   hero.hidden = value !== "";
 
   if(value === ""){
+
     searchGrid.innerHTML = "";
+
     return;
+
   }
 
   const filtered = movies.filter(movie=>
+
     movie.title.toLowerCase().includes(value)
+
   );
 
   showMovies(filtered, searchGrid);
 
 });
+
 
 showMovies(movies, grid);
 
