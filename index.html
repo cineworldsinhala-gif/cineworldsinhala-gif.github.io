@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineWorldSinhala</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:#031638;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  background:#071329;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:2px solid #2585ff;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:bold;
+  color:#2585ff;
+}
+
+.logo span{
+  color:white;
+}
+
+nav{
+  display:flex;
+  gap:15px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.search{
+  padding:12px;
+}
+
+.search input{
+  width:100%;
+  padding:14px;
+  background:#102b50;
+  color:white;
+  border:2px solid #2585ff;
+  border-radius:25px;
+  outline:none;
+  font-size:16px;
+}
+
+.hero{
+  position:relative;
+  height:350px;
+  background:
+  linear-gradient(transparent,#031638),
+  url('https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg')
+  center/cover;
+  display:flex;
+  align-items:flex-end;
+  padding:25px;
+}
+
+.hero h1{
+  font-size:36px;
+  margin:10px 0;
+}
+
+.tag{
+  background:#2585ff;
+  padding:6px 12px;
+  border-radius:5px;
+  font-size:12px;
+  display:inline-block;
+}
+
+.hero button{
+  background:#2585ff;
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:12px;
+  font-size:16px;
+}
+
+section{
+  padding:15px;
+}
+
+h2{
+  font-size:21px;
+  border-left:4px solid #2585ff;
+  padding-left:10px;
+  margin-bottom:15px;
+}
+
+.movies{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+
+.movie{
+  background:#102b50;
+  border-radius:9px;
+  overflow:hidden;
+  color:white;
+  text-decoration:none;
+  transition:transform .2s;
+}
+
+.movie:hover{
+  transform:scale(1.04);
+}
+
+.movie img{
+  width:100%;
+  aspect-ratio:2/3;
+  object-fit:cover;
+  display:block;
+}
+
+.movie p{
+  text-align:center;
+  padding:8px 3px;
+  font-size:13px;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:#071329;
+  margin-top:20px;
+  color:#9db9de;
+}
+
+@media(max-width:600px){
+
+  header{
+    padding:10px;
+  }
+
+  .logo{
+    font-size:19px;
+  }
+
+  nav{
+    gap:8px;
+  }
+
+  nav a{
+    font-size:11px;
+  }
+
+  .hero{
+    height:210px;
+    padding:15px;
+  }
+
+  .hero h1{
+    font-size:24px;
+  }
+
+  section{
+    padding:8px;
+  }
+
+  .movies{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px;
+  }
+
+  .movie p{
+    font-size:10px;
+  }
+
+  h2{
+    font-size:17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CINEWORLD<span>SINHALA</span></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#series">Series</a>
+  </nav>
+</header>
+
+<div class="search">
+  <input type="search" id="search"
+  placeholder="🔍 Search movies...">
+</div>
+
+<div class="hero">
+  <div>
+    <span class="tag">FEATURED MOVIE</span>
+    <h1>The Nun</h1>
+    <button onclick="location.href='the-nun.html'">
+      View Movie
+    </button>
+  </div>
+</div>
+
+<section id="movies">
+  <h2>🔥 Latest Movies</h2>
+
+  <div class="movies" id="movieGrid"></div>
+</section>
+
+<section id="series">
+  <h2>📺 TV Series</h2>
+  <p>Coming soon...</p>
+</section>
+
+<footer>
+  © 2026 CineWorldSinhala
+</footer>
+
+<script>
+const movies = [
+  {
+    title:"The Nun",
+    poster:"posters/the-nun.jpg",
+    page:"the-nun.html"
+  },
+  {
+    title:"The Nun II",
+    poster:"posters/the-nun-2.jpg",
+    page:"the-nun-2.html"
+  },
+  {
+    title:"Holidate",
+    poster:"posters/holidate.jpg",
+    page:"holidate.html"
+  },
+  {
+    title:"My Secret Santa",
+    poster:"posters/my-secret-santa.jpg",
+    page:"my-secret-santa.html"
+  }
+];
+
+const grid = document.getElementById("movieGrid");
+
+function showMovies(list){
+  grid.innerHTML = "";
+
+  list.forEach(movie=>{
+    const card = document.createElement("a");
+
+    card.className = "movie";
+    card.href = movie.page;
+
+    card.innerHTML = `
+      <img src="${movie.poster}" alt="${movie.title}">
+      <p>${movie.title}</p>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById("search")
+.addEventListener("input",function(){
+
+  const value = this.value.toLowerCase();
+
+  const filtered = movies.filter(movie=>
+    movie.title.toLowerCase().includes(value)
+  );
+
+  showMovies(filtered);
+});
+
+showMovies(movies);
+</script>
+
+</body>
+</html>
