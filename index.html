@@ -243,27 +243,28 @@ footer{
   © 2026 CineWorldSinhala
 </footer>
 
+
 <script>
 const movies = [
   {
     title:"The Nun",
-    poster:"posters/the-nun.jpg",
+    poster:"the-nun.jpg",
     page:"the-nun.html"
   },
   {
-    title:"The Nun II",
-    poster:"posters/the-nun-2.jpg",
-    page:"the-nun-2.html"
-  },
-  {
     title:"Holidate",
-    poster:"posters/holidate.jpg",
+    poster:"holidate.jpg",
     page:"holidate.html"
   },
   {
     title:"My Secret Santa",
-    poster:"posters/my-secret-santa.jpg",
+    poster:"mysecretsanta.jpg",
     page:"my-secret-santa.html"
+  },
+  {
+    title:"Redeeming Love",
+    poster:"redeeminglove.jpg",
+    page:"redeeming-love.html"
   }
 ];
 
@@ -285,12 +286,16 @@ function showMovies(list){
 
     grid.appendChild(card);
   });
+
+  if(list.length === 0){
+    grid.textContent = "No movies found.";
+  }
 }
 
 document.getElementById("search")
 .addEventListener("input",function(){
 
-  const value = this.value.toLowerCase();
+  const value = this.value.trim().toLowerCase();
 
   const filtered = movies.filter(movie=>
     movie.title.toLowerCase().includes(value)
