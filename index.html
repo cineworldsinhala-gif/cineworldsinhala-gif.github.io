@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CineWorldSinhala</title>
 
 <style>
@@ -71,8 +72,7 @@ nav a{
   height:350px;
   background:
   linear-gradient(transparent,#031638),
-  url('nun-banner.jpg')
-  center/cover;
+  url('nun-banner.jpg') center/cover;
   display:flex;
   align-items:flex-end;
   padding:25px;
@@ -102,7 +102,7 @@ nav a{
   font-size:16px;
 }
 
-#searchSection[hidden]{
+[hidden]{
   display:none !important;
 }
 
@@ -117,7 +117,7 @@ h2{
   margin-bottom:15px;
 }
 
-/* PC - 5 POSTERS PER ROW */
+/* PC - 5 POSTERS */
 
 .movies{
   display:grid;
@@ -159,7 +159,7 @@ footer{
   color:#9db9de;
 }
 
-/* MOBILE - 4 POSTERS PER ROW */
+/* MOBILE - 4 POSTERS */
 
 @media(max-width:600px){
 
@@ -227,7 +227,7 @@ footer{
   placeholder="🔍 Search movies...">
 </div>
 
-<div class="hero">
+<div class="hero" id="hero">
   <div>
     <span class="tag">FEATURED MOVIE</span>
     <h1>The Nun</h1>
@@ -259,51 +259,67 @@ footer{
 <script>
 
 const movies = [
+
   {
     title:"The Nun",
     poster:"the-nun.jpg",
     page:"the-nun.html"
   },
+
   {
     title:"Holidate",
     poster:"holidate.jpg",
     page:"holidate.html"
   },
+
   {
     title:"My Secret Santa",
     poster:"mysecretsanta.jpg",
     page:"my-secret-santa.html"
   },
+
   {
     title:"Redeeming Love",
     poster:"redeeminglove.jpg",
     page:"redeeming-love.html"
   },
+
   {
     title:"CTTS 2026",
-    poster:"ctts2026-jpg",
+    poster:"ctts2026.jpg",
     page:"#"
   },
+
   {
     title:"Avengers Doomsday",
     poster:"avengers-doomsday.jpg",
     page:"#"
   },
+
   {
     title:"Jumanji 3",
     poster:"Jumanji-3.jpg",
     page:"#"
   }
+
 ];
 
 const grid = document.getElementById("movieGrid");
 const searchGrid = document.getElementById("searchGrid");
 const searchSection = document.getElementById("searchSection");
 const search = document.getElementById("search");
+const movieSection = document.getElementById("movies");
+const seriesSection = document.getElementById("series");
+const hero = document.getElementById("hero");
 
 function showMovies(list, container){
 
   container.innerHTML = "";
+
+  if(list.length === 0){
+    container.textContent = "No movies found.";
+    return;
+  }
 
   list.forEach(movie=>{
 
@@ -320,9 +336,6 @@ function showMovies(list, container){
 
   });
 
-  if(list.length === 0){
-    container.textContent = "No movies found.";
-  }
 }
 
 search.addEventListener("input",function(){
@@ -330,6 +343,14 @@ search.addEventListener("input",function(){
   const value = this.value.trim().toLowerCase();
 
   searchSection.hidden = value === "";
+  movieSection.hidden = value !== "";
+  seriesSection.hidden = value !== "";
+  hero.hidden = value !== "";
+
+  if(value === ""){
+    searchGrid.innerHTML = "";
+    return;
+  }
 
   const filtered = movies.filter(movie=>
     movie.title.toLowerCase().includes(value)
