@@ -4,11 +4,8 @@
 <meta charset="UTF-8">
 
 <meta name="description" content="CineWorldSinhala - Sinhala movie information, movie stories, posters and trailers.">
-
 <meta name="keywords" content="CineWorldSinhala, CineWorld Sinhala, Sinhala subtitles, Movie Information">
-
 <meta name="robots" content="index, follow">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>CineWorldSinhala | Sinhala Movie Information</title>
@@ -51,8 +48,6 @@ header{
   color:white;
 }
 
-/* MENU BUTTON */
-
 .menu-btn{
   background:#102b50;
   color:white;
@@ -67,8 +62,6 @@ header{
 .menu-btn:hover{
   background:#2585ff;
 }
-
-/* MENU DESIGN */
 
 .menu{
   background:#071329;
@@ -100,8 +93,6 @@ header{
   color:#2585ff;
 }
 
-/* GENRE BUTTONS */
-
 .genres{
   display:flex;
   flex-wrap:wrap;
@@ -120,8 +111,6 @@ header{
   font-size:13px;
 }
 
-/* SEARCH BAR */
-
 .search{
   padding:12px;
 }
@@ -137,14 +126,12 @@ header{
   font-size:16px;
 }
 
-/* FEATURED MOVIE */
-
 .hero{
   position:relative;
   height:350px;
   background:
-  linear-gradient(transparent,#031638),
-  url('nun-banner.jpg') center/cover;
+    linear-gradient(transparent,#031638),
+    url('nun-banner.jpg') center/cover;
   display:flex;
   align-items:flex-end;
   padding:25px;
@@ -224,7 +211,7 @@ h2{
   font-size:13px;
 }
 
-/* MORE MOVIES BUTTON */
+/* MORE MOVIES BUTTONS */
 
 .more-container{
   display:flex;
@@ -249,14 +236,10 @@ h2{
   background:#2585ff;
 }
 
-/* COMING SOON */
-
 .coming-soon{
   color:#9db9de;
   padding:8px 0;
 }
-
-/* FOOTER */
 
 footer{
   text-align:center;
@@ -441,6 +424,16 @@ footer{
 
   <div class="movies" id="movieGrid"></div>
 
+  <div class="more-container"
+       id="latestMoreContainer" hidden>
+
+    <button class="more-btn"
+            onclick="loadMoreLatest()">
+      More Movies ▼
+    </button>
+
+  </div>
+
 </section>
 
 <!-- TV SERIES -->
@@ -461,9 +454,8 @@ footer{
 
   <div class="movies" id="englishGrid"></div>
 
-  <!-- MORE MOVIES BUTTON -->
-
-  <div class="more-container" id="moreContainer" hidden>
+  <div class="more-container"
+       id="moreContainer" hidden>
 
     <button class="more-btn"
             id="moreBtn"
@@ -484,7 +476,6 @@ footer{
 <script>
 
 /* MOVIE LIST */
-
 /* Add new movies at the top */
 
 const movies = [
@@ -526,7 +517,7 @@ const movies = [
     poster:"fallingforchristmas.jpg",
     page:"fallingforchristmas.html",
     language:"English",
-    genres:["Romance","mystery"]
+    genres:["Romance","Mystery"]
   },
 
   {
@@ -590,7 +581,11 @@ const menu = document.getElementById("menu");
 const menuBtn = document.getElementById("menuBtn");
 const resultTitle = document.getElementById("resultTitle");
 
-const moreContainer = document.getElementById("moreContainer");
+const moreContainer =
+  document.getElementById("moreContainer");
+
+const latestMoreContainer =
+  document.getElementById("latestMoreContainer");
 
 /* MENU OPEN AND CLOSE */
 
@@ -647,7 +642,9 @@ function showMovies(list, container){
     card.href = movie.page;
 
     card.innerHTML = `
-      <img src="${movie.poster}" alt="${movie.title}">
+      <img src="${movie.poster}"
+           alt="${movie.title}"
+           loading="lazy">
       <p>${movie.title}</p>
     `;
 
@@ -657,7 +654,33 @@ function showMovies(list, container){
 
 }
 
-/* ENGLISH MOVIES - LOAD 8 AT A TIME */
+/* LATEST MOVIES */
+/* First 12, then 8 at a time */
+
+let latestVisible = 12;
+
+function renderLatestMovies(){
+
+  showMovies(
+    movies.slice(0,latestVisible),
+    grid
+  );
+
+  latestMoreContainer.hidden =
+    latestVisible >= movies.length;
+
+}
+
+function loadMoreLatest(){
+
+  latestVisible += 8;
+
+  renderLatestMovies();
+
+}
+
+/* ENGLISH MOVIES */
+/* First 8, then 8 at a time */
 
 const englishMovies = movies.filter(movie=>
   movie.language === "English"
@@ -787,7 +810,7 @@ function filterGenre(genre){
 
 /* LOAD LATEST MOVIES */
 
-showMovies(movies, grid);
+renderLatestMovies();
 
 /* LOAD ENGLISH MOVIES */
 
