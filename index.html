@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,6 +180,7 @@ header{
 
 section{
   padding:15px;
+  scroll-margin-top:80px;
 }
 
 h2{
@@ -223,6 +223,15 @@ h2{
   padding:8px 3px;
   font-size:13px;
 }
+
+/* COMING SOON */
+
+.coming-soon{
+  color:#9db9de;
+  padding:8px 0;
+}
+
+/* FOOTER */
 
 footer{
   text-align:center;
@@ -275,6 +284,7 @@ footer{
   h2{
     font-size:17px;
   }
+
 }
 </style>
 </head>
@@ -309,40 +319,18 @@ footer{
     <a href="index.html">🏠 Home</a>
 
     <a href="#movies" onclick="showAllMovies()">
-      🎬 Movies
+      🔥 Latest Movies
     </a>
 
     <a href="#series" onclick="showAllMovies()">
       📺 TV Series
     </a>
 
-    <button onclick="filterGenre('Thriller')">
-      Thriller
-    </button>
+    <a href="#english" onclick="showAllMovies()">
+      🎬 English Movies
+    </a>
 
-    <button onclick="filterGenre('Drama')">
-      Drama
-    </button>
-
-    <button onclick="filterGenre('Crime')">
-      Crime
-    </button>
-
-    <button onclick="filterGenre('Comedy')">
-      Comedy
-    </button>
-
-    <button onclick="filterGenre('Action')">
-      Action
-    </button>
-
-    <button onclick="filterGenre('Romance')">
-      Romance
-    </button>
-
-    <button onclick="filterGenre('Horror')">
-      Horror
-    </button>
+    <!-- GENRE BUTTONS -->
 
     <div class="genres">
 
@@ -384,7 +372,7 @@ footer{
 
 </header>
 
-<!-- ORIGINAL SEARCH BAR -->
+<!-- SEARCH BAR -->
 
 <div class="search">
 
@@ -438,9 +426,21 @@ footer{
 
   <h2>📺 TV Series</h2>
 
-  <p>Coming soon...</p>
+  <p class="coming-soon">Coming soon...</p>
 
 </section>
+
+<!-- ENGLISH MOVIES -->
+
+<section id="english">
+
+  <h2>🎬 English Movies</h2>
+
+  <div class="movies" id="englishGrid"></div>
+
+</section>
+
+<!-- FOOTER -->
 
 <footer>
   © 2026 CineWorldSinhala
@@ -450,12 +450,15 @@ footer{
 
 /* MOVIE LIST */
 
+/* Add new movies at the top */
+
 const movies = [
 
   {
     title:"Avengers Doomsday",
     poster:"Avengersdoomsday.jpg",
     page:"avengers-doomsday.html",
+    language:"English",
     genres:["Action","Adventure","Sci-Fi"]
   },
 
@@ -463,13 +466,15 @@ const movies = [
     title:"Jumanji 3",
     poster:"Jumanji3.jpg",
     page:"jumanji3.html",
+    language:"English",
     genres:["Action","Comedy","Adventure"]
   },
 
   {
-    title:"Clashing though the snow",
+    title:"Clashing Through the Snow",
     poster:"ctts.jpg",
     page:"ctts.html",
+    language:"English",
     genres:["Comedy"]
   },
 
@@ -477,6 +482,7 @@ const movies = [
     title:"My Secret Santa",
     poster:"mysecretsanta.jpg",
     page:"my-secret-santa.html",
+    language:"English",
     genres:["Romance","Comedy"]
   },
 
@@ -484,6 +490,7 @@ const movies = [
     title:"Holidate",
     poster:"holidate.jpg",
     page:"holidate.html",
+    language:"English",
     genres:["Romance","Comedy"]
   },
 
@@ -491,6 +498,7 @@ const movies = [
     title:"Redeeming Love",
     poster:"redeeminglove.jpg",
     page:"redeeminglove.html",
+    language:"English",
     genres:["Romance","Drama"]
   },
 
@@ -498,6 +506,7 @@ const movies = [
     title:"The Nun",
     poster:"the-nun.jpg",
     page:"the-nun.html",
+    language:"English",
     genres:["Horror","Thriller"]
   }
 
@@ -506,11 +515,16 @@ const movies = [
 /* ELEMENTS */
 
 const grid = document.getElementById("movieGrid");
+const englishGrid = document.getElementById("englishGrid");
 const searchGrid = document.getElementById("searchGrid");
+
 const searchSection = document.getElementById("searchSection");
 const search = document.getElementById("search");
+
 const movieSection = document.getElementById("movies");
 const seriesSection = document.getElementById("series");
+const englishSection = document.getElementById("english");
+
 const hero = document.getElementById("hero");
 
 const menu = document.getElementById("menu");
@@ -592,6 +606,8 @@ function resetResults(){
 
   seriesSection.hidden = false;
 
+  englishSection.hidden = false;
+
   hero.hidden = false;
 
   searchGrid.innerHTML = "";
@@ -632,6 +648,8 @@ search.addEventListener("input",function(){
 
   seriesSection.hidden = true;
 
+  englishSection.hidden = true;
+
   hero.hidden = true;
 
   resultTitle.textContent = "🔍 Search Results";
@@ -662,6 +680,8 @@ function filterGenre(genre){
 
   seriesSection.hidden = true;
 
+  englishSection.hidden = true;
+
   searchSection.hidden = false;
 
   resultTitle.textContent = "🎬 " + genre + " Movies";
@@ -674,9 +694,17 @@ function filterGenre(genre){
 
 }
 
-/* LOAD MOVIES */
+/* LOAD LATEST MOVIES */
 
 showMovies(movies, grid);
+
+/* LOAD ENGLISH MOVIES */
+
+const englishMovies = movies.filter(movie=>
+  movie.language === "English"
+);
+
+showMovies(englishMovies, englishGrid);
 
 </script>
 
