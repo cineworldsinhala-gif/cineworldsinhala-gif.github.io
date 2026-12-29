@@ -224,6 +224,31 @@ h2{
   font-size:13px;
 }
 
+/* MORE MOVIES BUTTON */
+
+.more-container{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+  margin-bottom:10px;
+}
+
+.more-btn{
+  background:#102b50;
+  color:white;
+  border:1px solid #2585ff;
+  padding:12px 35px;
+  border-radius:25px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:background .2s;
+}
+
+.more-btn:hover{
+  background:#2585ff;
+}
+
 /* COMING SOON */
 
 .coming-soon{
@@ -334,9 +359,7 @@ footer{
 
     <div class="genres">
 
-      <button onclick="showAllMovies()">
-        All
-      </button>
+      <button onclick="showAllMovies()">All</button>
 
       <button onclick="filterGenre('Thriller')">
         Thriller
@@ -438,6 +461,18 @@ footer{
 
   <div class="movies" id="englishGrid"></div>
 
+  <!-- MORE MOVIES BUTTON -->
+
+  <div class="more-container" id="moreContainer" hidden>
+
+    <button class="more-btn"
+            id="moreBtn"
+            onclick="loadMoreMovies()">
+      More Movies ▼
+    </button>
+
+  </div>
+
 </section>
 
 <!-- FOOTER -->
@@ -531,6 +566,8 @@ const menu = document.getElementById("menu");
 const menuBtn = document.getElementById("menuBtn");
 const resultTitle = document.getElementById("resultTitle");
 
+const moreContainer = document.getElementById("moreContainer");
+
 /* MENU OPEN AND CLOSE */
 
 function toggleMenu(){
@@ -593,6 +630,36 @@ function showMovies(list, container){
     container.appendChild(card);
 
   });
+
+}
+
+/* ENGLISH MOVIES - LOAD 8 AT A TIME */
+
+const englishMovies = movies.filter(movie=>
+  movie.language === "English"
+);
+
+const moviesPerPage = 8;
+
+let visibleMovies = moviesPerPage;
+
+function renderEnglishMovies(){
+
+  showMovies(
+    englishMovies.slice(0,visibleMovies),
+    englishGrid
+  );
+
+  moreContainer.hidden =
+    visibleMovies >= englishMovies.length;
+
+}
+
+function loadMoreMovies(){
+
+  visibleMovies += moviesPerPage;
+
+  renderEnglishMovies();
 
 }
 
@@ -700,11 +767,7 @@ showMovies(movies, grid);
 
 /* LOAD ENGLISH MOVIES */
 
-const englishMovies = movies.filter(movie=>
-  movie.language === "English"
-);
-
-showMovies(englishMovies, englishGrid);
+renderEnglishMovies();
 
 </script>
 
