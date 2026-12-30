@@ -144,6 +144,59 @@ iframe{
   background:#071329;
 }
 
+/* SUBTITLES DOWNLOAD BUTTON */
+
+.download{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#2585ff;
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  padding:15px;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:12px;
+  margin-bottom:10px;
+  transition:0.2s;
+}
+
+.download:hover{
+  background:#1266d5;
+}
+
+/* RED HELP BUTTON */
+
+.help-btn{
+  display:block;
+  width:fit-content;
+  background:linear-gradient(135deg,#ff4545,#c70000);
+  color:white !important;
+  padding:10px 20px;
+  border:1px solid #ff6262;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  margin:12px auto 20px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(255,0,0,0.3);
+  transition:0.2s;
+}
+
+.help-btn:hover{
+  background:linear-gradient(135deg,#e52e2e,#a80000);
+  transform:translateY(-2px);
+}
+
+.help-btn:active{
+  transform:scale(0.97);
+}
+
+/* DOWNLOAD LINKS */
+
 .download-box{
   background:linear-gradient(145deg,#102b50,#071a38);
   border:1px solid #2585ff;
@@ -161,8 +214,7 @@ iframe{
   margin-bottom:15px;
 }
 
-.download-btn,
-.download{
+.download-btn{
   display:flex;
   align-items:center;
   justify-content:center;
@@ -179,10 +231,11 @@ iframe{
   transition:0.2s;
 }
 
-.download-btn:hover,
-.download:hover{
+.download-btn:hover{
   background:#1266d5;
 }
+
+/* HOME BUTTON */
 
 .home{
   display:block;
@@ -241,6 +294,11 @@ footer{
   .download{
     font-size:15px;
     padding:13px;
+  }
+
+  .help-btn{
+    font-size:13px;
+    padding:8px 16px;
   }
 
   .player-buttons button{
@@ -338,15 +396,22 @@ footer{
   <!-- SINHALA SUBTITLES -->
 
   <a class="download"
-   href="subtitles/spidermanbnd.srt"
-   download="spidermanbnd.srt">
+     href="subtitles/spidermanbnd.srt"
+     download="spidermanbnd.srt">
 
-   📥 Sinhala Subtitles Download
+    📥 Sinhala Subtitles Download
 
-</a>
-<a href="helpcenter/help-center.html" class="help-btn">
-  How to add subtitles
-</a>
+  </a>
+
+  <!-- HELP CENTER BUTTON -->
+
+  <a href="helpcenter/help-center.html"
+     class="help-btn">
+
+    ❓ How to add subtitles
+
+  </a>
+
   <!-- ONLINE WATCH -->
 
   <div class="info-box">
