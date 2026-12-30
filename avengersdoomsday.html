@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="si">
 <head>
 <meta charset="UTF-8">
@@ -15,7 +15,9 @@
 <link rel="canonical" href="https://cineworldsinhala-gif.github.io/avengers-doomsday.html">
 
 <link rel="icon" type="image/png" href="favicon.png">
-<style>*{
+
+<style>
+*{
   box-sizing:border-box;
   margin:0;
   padding:0;
@@ -104,8 +106,38 @@ h2{
   margin:8px 0;
 }
 
+/* PLAYER BUTTONS */
+
+.player-buttons{
+  display:flex;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.player-buttons button{
+  flex:1;
+  background:#2585ff;
+  color:white;
+  border:2px solid transparent;
+  padding:12px 5px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.player-buttons button:hover{
+  background:#1266d5;
+}
+
+.player-buttons button.active{
+  background:#071329;
+  border-color:#2585ff;
+}
+
 .player{
-  margin-top:20px;
+  margin-top:15px;
 }
 
 .player h3{
@@ -121,6 +153,59 @@ iframe{
   border-radius:10px;
   background:#071329;
 }
+
+/* SUBTITLES DOWNLOAD BUTTON */
+
+.download{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#2585ff;
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  padding:15px;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:12px;
+  margin-bottom:10px;
+  transition:0.2s;
+}
+
+.download:hover{
+  background:#1266d5;
+}
+
+/* RED HELP BUTTON */
+
+.help-btn{
+  display:block;
+  width:fit-content;
+  background:linear-gradient(135deg,#ff4545,#c70000);
+  color:white !important;
+  padding:10px 20px;
+  border:1px solid #ff6262;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  margin:12px auto 20px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(255,0,0,0.3);
+  transition:0.2s;
+}
+
+.help-btn:hover{
+  background:linear-gradient(135deg,#e52e2e,#a80000);
+  transform:translateY(-2px);
+}
+
+.help-btn:active{
+  transform:scale(0.97);
+}
+
+/* DOWNLOAD LINKS */
 
 .download-box{
   background:linear-gradient(145deg,#102b50,#071a38);
@@ -139,8 +224,7 @@ iframe{
   margin-bottom:15px;
 }
 
-.download-btn,
-.download{
+.download-btn{
   display:flex;
   align-items:center;
   justify-content:center;
@@ -157,10 +241,11 @@ iframe{
   transition:0.2s;
 }
 
-.download-btn:hover,
-.download:hover{
+.download-btn:hover{
   background:#1266d5;
 }
+
+/* HOME BUTTON */
 
 .home{
   display:block;
@@ -186,6 +271,7 @@ footer{
 }
 
 @media(max-width:600px){
+
   .banner{
     height:180px;
   }
@@ -219,6 +305,16 @@ footer{
     font-size:15px;
     padding:13px;
   }
+
+  .help-btn{
+    font-size:13px;
+    padding:8px 16px;
+  }
+
+  .player-buttons button{
+    font-size:13px;
+  }
+
 }
 </style>
 </head>
@@ -245,9 +341,12 @@ footer{
 
   </div>
 
+  <!-- MOVIE STORY -->
+
   <h2>📖 චිත්‍රපටයේ කතාව</h2>
 
   <p class="story">
+
     විශ්වයන් කිහිපයක් එකිනෙක ගැටීමත් සමඟ
     මුළු පැවැත්මටම තර්ජනයක් එල්ල වෙනවා.
     මේ භයානක තර්ජනයට මුහුණ දීම සඳහා
@@ -265,7 +364,10 @@ footer{
     විශ්වයන්ගේ අනාගතය ආරක්ෂා කර ගැනීම සඳහා
     වීරයන්ට තමන්ගේ වෙනස්කම් පසෙකලා
     එකට සටන් කිරීමට සිදුවෙනවා.
+
   </p>
+
+  <!-- MOVIE INFORMATION -->
 
   <div class="info-box">
 
@@ -283,6 +385,8 @@ footer{
 
   </div>
 
+  <!-- OFFICIAL TRAILER -->
+
   <div class="info-box">
 
     <h2>🎬 Official Trailer</h2>
@@ -296,73 +400,85 @@ footer{
 
   </div>
 
+  <!-- SINHALA SUBTITLES -->
+
   <a class="download"
-     href="https://drive.google.com/file/d/1MbFhVs87c-RbGDUXwg_4_3T3wX5DytGv/view?usp=drivesdk"
-     target="_blank"
-     rel="noopener noreferrer">
-     📥 Sinhala Subtitles Download
+     href="subtitles/avengersdoomsday.srt"
+     download="avengersdoomsday.srt">
+
+    📥 Sinhala Subtitles Download
+
   </a>
 
-  
-<!-- ONLINE WATCH -->
+  <!-- HELP CENTER BUTTON -->
 
-<div class="info-box">
+  <a href="helpcenter/help-center.html"
+     class="help-btn">
 
-  <h2>▶ Online Watch</h2>
+    ❓ How to add subtitles
 
-  <div class="player">
+  </a>
 
-    <h3>Player 1</h3>
+  <!-- ONLINE WATCH -->
 
-    <iframe
-      src="https://bingeapi.st/embed/movie/tt21357150"
-      title="Avengers Doomsday - Player 1"
-      allow="fullscreen; picture-in-picture"
-      allowfullscreen>
-    </iframe>
+  <div class="info-box">
+
+    <h2>▶ Online Watch</h2>
+
+    <div class="player-buttons">
+
+      <button type="button" onclick="showPlayer(1)">
+        ▶ Player 1
+      </button>
+
+      <button type="button" onclick="showPlayer(2)">
+        ▶ Player 2
+      </button>
+
+    </div>
+
+    <div class="player" id="player-container" hidden>
+
+      <h3 id="player-title"></h3>
+
+      <iframe
+        id="video-player"
+        title="Avengers Doomsday Video Player"
+        allow="fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+
+    </div>
 
   </div>
 
-  <div class="player">
+  <!-- DOWNLOAD LINKS -->
 
-    <h3>Player 2</h3>
+  <div class="download-box">
 
-    <iframe
-      src="https://www.1flow.st/play?id=1003596&amp;type=movie&amp;token=yNwaQP0gM1SirASG"
-      title="Avengers Doomsday - Player 2"
-      allow="fullscreen; picture-in-picture"
-      allowfullscreen>
-    </iframe>
+    <h2>📥 Download Links</h2>
+
+    <a class="download-btn"
+       href="https://hubcloud.mov/drive/i9szijfw061vis3"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      ⬇ Download 720p
+
+    </a>
+
+    <a class="download-btn"
+       href="https://hubcloud.mov/drive/jslszhns3ra5yar"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      ⬇ Download 480p
+
+    </a>
 
   </div>
 
-</div>
-
-<!-- DOWNLOAD LINKS -->
-
-<div class="download-box">
-
-  <h2>📥 Download Links</h2>
-
-  <a class="download-btn"
-     href="https://hubcloud.mov/drive/i9szijfw061vis3"
-     target="_blank"
-     rel="noopener noreferrer">
-
-    ⬇ Download 720p
-
-  </a>
-
-  <a class="download-btn"
-     href="https://hubcloud.mov/drive/jslszhns3ra5yar"
-     target="_blank"
-     rel="noopener noreferrer">
-
-    ⬇ Download 480p
-
-  </a>
-
-</div>
+  <!-- BACK TO HOME -->
 
   <a href="index.html" class="home">
     🏠 Back to Home
@@ -373,6 +489,33 @@ footer{
 <footer>
   © 2026 CineWorldSinhala
 </footer>
+
+<script>
+const players = {
+  1: "https://bingeapi.st/embed/movie/tt21357150",
+
+  2: "https://www.1flow.st/play?id=1003596&type=movie&token=yNwaQP0gM1SirASG"
+};
+
+function showPlayer(number){
+
+  const container = document.getElementById("player-container");
+  const player = document.getElementById("video-player");
+  const title = document.getElementById("player-title");
+
+  player.src = players[number];
+
+  title.textContent = "▶ Player " + number;
+
+  container.hidden = false;
+
+  document.querySelectorAll(".player-buttons button")
+    .forEach((button, index) => {
+      button.classList.toggle("active", index === number - 1);
+    });
+
+}
+</script>
 
 </body>
 </html>
