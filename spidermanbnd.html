@@ -96,8 +96,38 @@ h2{
   margin:8px 0;
 }
 
+/* PLAYER BUTTONS */
+
+.player-buttons{
+  display:flex;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.player-buttons button{
+  flex:1;
+  background:#2585ff;
+  color:white;
+  border:2px solid transparent;
+  padding:12px 5px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.player-buttons button:hover{
+  background:#1266d5;
+}
+
+.player-buttons button.active{
+  background:#071329;
+  border-color:#2585ff;
+}
+
 .player{
-  margin-top:20px;
+  margin-top:15px;
 }
 
 .player h3{
@@ -213,6 +243,10 @@ footer{
     padding:13px;
   }
 
+  .player-buttons button{
+    font-size:13px;
+  }
+
 }
 </style>
 </head>
@@ -318,45 +352,29 @@ footer{
 
     <h2>▶ Online Watch</h2>
 
-    <!-- PLAYER 1 -->
+    <div class="player-buttons">
 
-    <div class="player">
+      <button type="button" onclick="showPlayer(1)">
+        ▶ Player 1
+      </button>
 
-      <h3>▶ Player 1</h3>
+      <button type="button" onclick="showPlayer(2)">
+        ▶ Player 2
+      </button>
 
-      <iframe
-        src="https://bingeapi.st/embed/movie/tt22084616"
-        title="Spider-Man Brand New Day - Player 1"
-        allow="fullscreen; picture-in-picture"
-        allowfullscreen>
-      </iframe>
-
-    </div>
-
-    <!-- PLAYER 2 -->
-
-    <div class="player">
-
-      <h3>▶ Player 2</h3>
-
-      <iframe
-        src="https://www.1flow.st/play?id=969681&amp;type=movie&amp;token=Fe56oKDKxMA5EEXE"
-        title="Spider-Man Brand New Day - Player 2"
-        allow="fullscreen; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+      <button type="button" onclick="showPlayer(3)">
+        ▶ Player 3
+      </button>
 
     </div>
 
-    <!-- PLAYER 3 -->
+    <div class="player" id="player-container" hidden>
 
-    <div class="player">
-
-      <h3>▶ Player 3</h3>
+      <h3 id="player-title"></h3>
 
       <iframe
-        src="https://embdmstrplayer.com/v2/_xIGGzyPXY4MlSfjO1iTCgXMz-QcmU50F3dtl4-nVVfHXnNzDaiCgbKzS1p1nD4n19ONvx0aUwUAqIBZyWqLRoupIZJh-KuyZvXWvRrh4rYDP00EpAhIew-tRflkheEO35TgpbEr_qi1_v2UVTYU7jb_r-mChn3Q5bFj40gap3Y0XF_DinfrXj_M2stnwvmLEmbe7ycxqqu0t9gidxPz_3QWU80nSQv1tevoDSCLr9Ix"
-        title="Spider-Man Brand New Day - Player 3"
+        id="video-player"
+        title="Spider-Man Brand New Day Video Player"
         allow="fullscreen; picture-in-picture"
         allowfullscreen>
       </iframe>
@@ -402,6 +420,35 @@ footer{
 <footer>
   © 2026 CineWorldSinhala
 </footer>
+
+<script>
+const players = {
+  1: "https://bingeapi.st/embed/movie/tt22084616",
+
+  2: "https://www.1flow.st/play?id=969681&type=movie&token=Fe56oKDKxMA5EEXE",
+
+  3: "https://embdmstrplayer.com/v2/_xIGGzyPXY4MlSfjO1iTCgXMz-QcmU50F3dtl4-nVVfHXnNzDaiCgbKzS1p1nD4n19ONvx0aUwUAqIBZyWqLRoupIZJh-KuyZvXWvRrh4rYDP00EpAhIew-tRflkheEO35TgpbEr_qi1_v2UVTYU7jb_r-mChn3Q5bFj40gap3Y0XF_DinfrXj_M2stnwvmLEmbe7ycxqqu0t9gidxPz_3QWU80nSQv1tevoDSCLr9Ix"
+};
+
+function showPlayer(number){
+
+  const container = document.getElementById("player-container");
+  const player = document.getElementById("video-player");
+  const title = document.getElementById("player-title");
+
+  player.src = players[number];
+
+  title.textContent = "▶ Player " + number;
+
+  container.hidden = false;
+
+  document.querySelectorAll(".player-buttons button")
+    .forEach((button, index) => {
+      button.classList.toggle("active", index === number - 1);
+    });
+
+}
+</script>
 
 </body>
 </html>
