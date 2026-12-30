@@ -42,10 +42,10 @@ header{
 }
 
 .banner{
-  height:300px;
+  height:350px;
   background:
-  linear-gradient(transparent,#031638),
-  url('banners/holidate-banner.jpg') center/cover;
+    linear-gradient(transparent,#031638),
+    url('banners/holidate-banner.jpg') center/cover;
 }
 
 .container{
@@ -113,10 +113,108 @@ h2{
 
 .info-box p{
   margin:8px 0;
-  color:white;
 }
 
-/* DOWNLOAD BOX */
+/* PLAYER BUTTONS */
+
+.player-buttons{
+  display:flex;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.player-buttons button{
+  flex:1;
+  background:#2585ff;
+  color:white;
+  border:2px solid transparent;
+  padding:12px 5px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.player-buttons button:hover{
+  background:#1266d5;
+}
+
+.player-buttons button.active{
+  background:#071329;
+  border-color:#2585ff;
+}
+
+.player{
+  margin-top:15px;
+}
+
+.player h3{
+  color:white;
+  margin-bottom:10px;
+}
+
+iframe{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:10px;
+  background:#071329;
+}
+
+/* SUBTITLES DOWNLOAD BUTTON */
+
+.download{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#2585ff;
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  padding:15px;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:12px;
+  margin-bottom:10px;
+  transition:0.2s;
+}
+
+.download:hover{
+  background:#1266d5;
+}
+
+/* RED HELP BUTTON */
+
+.help-btn{
+  display:block;
+  width:fit-content;
+  background:linear-gradient(135deg,#ff4545,#c70000);
+  color:white !important;
+  padding:10px 20px;
+  border:1px solid #ff6262;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  margin:12px auto 20px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(255,0,0,0.3);
+  transition:0.2s;
+}
+
+.help-btn:hover{
+  background:linear-gradient(135deg,#e52e2e,#a80000);
+  transform:translateY(-2px);
+}
+
+.help-btn:active{
+  transform:scale(0.97);
+}
+
+/* DOWNLOAD LINKS */
 
 .download-box{
   background:linear-gradient(145deg,#102b50,#071a38);
@@ -139,7 +237,6 @@ h2{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:10px;
   background:#2585ff;
   color:white;
   text-decoration:none;
@@ -149,48 +246,12 @@ h2{
   font-size:16px;
   font-weight:bold;
   margin-top:12px;
+  margin-bottom:15px;
   transition:0.2s;
 }
 
 .download-btn:hover{
   background:#1266d5;
-  transform:translateY(-2px);
-}
-
-.download{
-  display:block;
-  text-align:center;
-  background:#2585ff;
-  color:white;
-  padding:15px;
-  border-radius:10px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-bottom:20px;
-}
-
-.download:hover{
-  background:#1266d5;
-}
-
-/* VIDEO PLAYERS */
-
-.player{
-  margin-top:20px;
-}
-
-.player h3{
-  color:white;
-  margin-bottom:10px;
-}
-
-iframe{
-  display:block;
-  width:100%;
-  aspect-ratio:16/9;
-  border:0;
-  border-radius:10px;
-  background:#071329;
 }
 
 /* HOME BUTTON */
@@ -250,9 +311,19 @@ footer{
     padding:15px;
   }
 
-  .download-btn{
+  .download-btn,
+  .download{
     font-size:15px;
     padding:13px;
+  }
+
+  .help-btn{
+    font-size:13px;
+    padding:8px 16px;
+  }
+
+  .player-buttons button{
+    font-size:13px;
   }
 
   .age-badge{
@@ -276,9 +347,11 @@ footer{
 
 <div class="container">
 
+  <!-- MOVIE HEADER -->
+
   <div class="movie-header">
 
-    <div class="age-badge"> 18+</div>
+    <div class="age-badge">18+</div>
 
     <img class="poster"
          src="posters/holidate.jpg"
@@ -288,41 +361,35 @@ footer{
 
   </div>
 
-  <div class="download-box">
-
-    <h2>📥 Download Links</h2>
-
-    <a class="download-btn"
-       href="https://hubcloud.mov/drive/ty1zhvos3v9dnvc"
-       target="_blank"
-       rel="noopener noreferrer">
-       ⬇ Download 720p
-    </a>
-
-    <a class="download-btn"
-       href="https://hubcloud.mov/drive/mxkekwkiwjbhebi"
-       target="_blank"
-       rel="noopener noreferrer">
-       ⬇ Download 480p
-    </a>
-
-  </div>
+  <!-- MOVIE STORY -->
 
   <h2>📖 චිත්‍රපටයේ කතාව</h2>
 
   <p class="story">
+
     නත්තල් ඇතුළු විශේෂ උත්සව දිනවල තනියම කාලය ගත කිරීමට අකමැති ස්ලෝන් සහ ජැක්සන් අහම්බෙන් මුණගැසෙනවා.
+
     <br><br>
+
     දෙදෙනාම ආදර සම්බන්ධතාවලට කැමැත්තක් නැති නිසා, අවුරුද්ද පුරාම පැවැත්වෙන උත්සව හා විශේෂ අවස්ථාවලදී එකිනෙකාගේ සහකරුවන් ලෙස පෙනී සිටීමට ගිවිසුමකට එළඹෙනවා.
+
     <br><br>
+
     ඒ අනුව නත්තල්, වැලන්ටයින්, අලුත් අවුරුදු ඇතුළු විවිධ උත්සවවලදී ඔවුන් එකට කාලය ගත කරනවා.
+
     <br><br>
+
     නමුත් කාලයත් සමඟ මේ මිත්‍රත්වය අතරට සැබෑ ආදරයක් එකතු වෙන්න පටන් ගන්නවා. තමන් ඇති කරගත් ගිවිසුමෙන් ඔබ්බට ගිය හැඟීම්වලට මුහුණ දීමට ඔවුන්ට සිදුවෙනවා.
+
   </p>
+
+  <!-- MOVIE INFORMATION -->
 
   <div class="info-box">
 
     <h2>🎬 චිත්‍රපටයේ විස්තර</h2>
+
+    <p><b>නම:</b> Holidate</p>
 
     <p><b>නිකුත් වූ වර්ෂය:</b> 2020</p>
 
@@ -338,6 +405,8 @@ footer{
 
   </div>
 
+  <!-- OFFICIAL TRAILER -->
+
   <div class="info-box">
 
     <h2>🎬 Official Trailer</h2>
@@ -351,37 +420,50 @@ footer{
 
   </div>
 
-  <a class="download"
-     href="https://drive.google.com/file/d/1rWlF1y6G98mKK9DCloGIsa9mYqeWxUrk/view?usp=drivesdk"
-     target="_blank"
-     rel="noopener noreferrer">
-     📥 Subtitles Download
+  <!-- SINHALA SUBTITLES -->
+
+ <a class="download"
+     href="subtitles/avengersdoomsday.srt"
+     download="Holidate-2020.zip">
+
+    📥 Sinhala Subtitles Download
+
   </a>
+
+  <!-- HELP CENTER BUTTON -->
+
+  <a href="helpcenter/help-center.html"
+     class="help-btn">
+
+    ❓ How to add subtitles
+
+  </a>
+
+  <!-- ONLINE WATCH -->
 
   <div class="info-box">
 
     <h2>▶ Online Watch</h2>
 
-    <div class="player">
+    <div class="player-buttons">
 
-      <h3>Player 1</h3>
+      <button type="button" onclick="showPlayer(1)">
+        ▶ Player 1
+      </button>
 
-      <iframe
-        src="https://bingeapi.st/embed/movie/tt9866072"
-        title="Player 1"
-        allow="fullscreen; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+      <button type="button" onclick="showPlayer(2)">
+        ▶ Player 2
+      </button>
 
     </div>
 
-    <div class="player">
+    <div class="player" id="player-container" hidden>
 
-      <h3>Player 2</h3>
+      <h3 id="player-title"></h3>
 
       <iframe
-        src="https://www.1flow.st/play?id=615665&amp;type=movie&amp;token=hnplKokCEU14SutK"
-        title="Player 2"
+        id="video-player"
+        title="Holidate Video Player"
         allow="fullscreen; picture-in-picture"
         allowfullscreen>
       </iframe>
@@ -389,6 +471,26 @@ footer{
     </div>
 
   </div>
+
+  <!-- DOWNLOAD LINKS -->
+
+  <div class="download-box">
+
+    <h2>📥 Download Links</h2>
+
+    <a href="https://new6.filesdl.top/cloud/cqQDo4wUCA"
+   target="_blank" rel="noopener noreferrer">
+   ⬇ Download 720p
+</a>
+
+<a href="https://new6.filesdl.top/cloud/tPSIbzFH3A"
+   target="_blank" rel="noopener noreferrer">
+   ⬇ Download 480p
+</a>
+
+  </div>
+
+  <!-- BACK TO HOME -->
 
   <a href="index.html" class="home">
     🏠 Back to Home
@@ -399,6 +501,33 @@ footer{
 <footer>
   © 2026 CineWorldSinhala
 </footer>
+
+<script>
+const players = {
+  1: "https://bingeapi.st/embed/movie/tt9866072",
+
+  2: "https://www.1flow.st/play?id=615665&type=movie&token=hnplKokCEU14SutK"
+};
+
+function showPlayer(number){
+
+  const container = document.getElementById("player-container");
+  const player = document.getElementById("video-player");
+  const title = document.getElementById("player-title");
+
+  player.src = players[number];
+
+  title.textContent = "▶ Player " + number;
+
+  container.hidden = false;
+
+  document.querySelectorAll(".player-buttons button")
+    .forEach((button, index) => {
+      button.classList.toggle("active", index === number - 1);
+    });
+
+}
+</script>
 
 </body>
 </html>
