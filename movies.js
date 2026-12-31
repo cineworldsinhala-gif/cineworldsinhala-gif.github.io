@@ -73,6 +73,38 @@ const movies = [
   },
 
   {
+    title:"Project Silence",
+    poster:"posters/projectsilence.jpg",
+    page:"projectsilence.html",
+    language:"Korean",
+    genres:["Horror","Action"]
+  },
+
+  {
+    title:"Peninsula",
+    poster:"posters/peninsula.jpg",
+    page:"peninsula.html",
+    language:"Korean",
+    genres:["Horror","Action","Thriller"]
+  },
+  
+    {
+    title:"Train to Busan",
+    poster:"posters/traintobusan.jpg",
+    page:"traintobusan.html",
+    language:"Korean",
+    genres:["Horror","Thriller","Action"]
+  },
+
+  {
+    title:"hope",
+    poster:"posters/hope.jpg",
+    page:"hope.html",
+    language:"Korean",
+    genres:["Action","Thriller"]
+  },
+  
+  {
     title:"My Secret Santa",
     poster:"posters/mysecretsanta.jpg",
     page:"my-secret-santa.html",
