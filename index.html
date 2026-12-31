@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 
-<meta name="description" content="CineWorldSinhala - Sinhala subtitles, download links, online watch, movie stories, posters and trailers.">
-<meta name="keywords" content="CineWorldSinhala, CineWorld Sinhala, Sinhala subtitles, Movie Information">
+<meta name="description"
+content="CineWorldSinhala - Sinhala subtitles, download links, online watch, movie stories, posters and trailers.">
+
+<meta name="keywords"
+content="CineWorldSinhala, CineWorld Sinhala, Sinhala subtitles, Movie Information">
+
 <meta name="robots" content="index, follow">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
 <title>CineWorldSinhala | Sinhala Movie Information</title>
 
@@ -14,6 +21,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 
 <style>
+
 *{
   box-sizing:border-box;
   margin:0;
@@ -212,16 +220,18 @@ header{
   z-index:5;
 }
 
-.banner-dot{
+.hero .banner-dot{
   width:10px;
   height:10px;
   border-radius:50%;
   border:0;
   background:rgba(255,255,255,0.5);
   cursor:pointer;
+  padding:0;
+  margin:0;
 }
 
-.banner-dot.active{
+.hero .banner-dot.active{
   background:#2585ff;
   width:22px;
   border-radius:10px;
@@ -346,7 +356,7 @@ footer{
     font-size:24px;
   }
 
-  .hero button{
+  .hero-content button{
     padding:10px 16px;
     font-size:14px;
   }
@@ -357,7 +367,7 @@ footer{
     gap:5px;
   }
 
-  .banner-dot{
+  .hero .banner-dot{
     width:8px;
     height:8px;
   }
@@ -380,7 +390,9 @@ footer{
   }
 
 }
+
 </style>
+
 </head>
 
 <body>
@@ -484,8 +496,8 @@ footer{
 
   <input type="search"
          id="search"
-         aria-label="Search movies"
-         placeholder="🔍 Search movies...">
+         aria-label="Search movies and series"
+         placeholder="🔍 Search movies and series...">
 
 </div>
 
@@ -640,7 +652,7 @@ footer{
   <div class="movies" id="seriesGrid"></div>
 
 </section>
-  
+
 <!-- ENGLISH MOVIES -->
 
 <section id="english">
@@ -707,14 +719,19 @@ footer{
   © 2026 CineWorldSinhala
 </footer>
 
+<!-- LOAD MOVIE DATABASE -->
+
 <script src="movies.js"></script>
 
 <script>
 
 /* AUTO SLIDING BANNER SYSTEM */
 
-const slides = document.querySelectorAll(".hero-slide");
-const dots = document.querySelectorAll(".banner-dot");
+const slides =
+  document.querySelectorAll(".hero-slide");
+
+const dots =
+  document.querySelectorAll(".banner-dot");
 
 let currentBanner = 0;
 let bannerTimer;
@@ -740,7 +757,8 @@ function showBanner(index){
 
 function nextBanner(){
 
-  let next = (currentBanner + 1) % slides.length;
+  const next =
+    (currentBanner + 1) % slides.length;
 
   showBanner(next);
 
@@ -769,26 +787,56 @@ startBannerTimer();
 
 /* ELEMENTS */
 
-const grid = document.getElementById("movieGrid");
-const englishGrid = document.getElementById("englishGrid");
-const koreanGrid = document.getElementById("koreanGrid");
-const hindiGrid = document.getElementById("hindiGrid");
-const searchGrid = document.getElementById("searchGrid");
+const grid =
+  document.getElementById("movieGrid");
 
-const searchSection = document.getElementById("searchSection");
-const search = document.getElementById("search");
+const englishGrid =
+  document.getElementById("englishGrid");
 
-const movieSection = document.getElementById("movies");
-const seriesSection = document.getElementById("series");
-const englishSection = document.getElementById("english");
-const koreanSection = document.getElementById("korean");
-const hindiSection = document.getElementById("hindi");
+const koreanGrid =
+  document.getElementById("koreanGrid");
 
-const hero = document.getElementById("hero");
+const hindiGrid =
+  document.getElementById("hindiGrid");
 
-const menu = document.getElementById("menu");
-const menuBtn = document.getElementById("menuBtn");
-const resultTitle = document.getElementById("resultTitle");
+const seriesGrid =
+  document.getElementById("seriesGrid");
+
+const searchGrid =
+  document.getElementById("searchGrid");
+
+const searchSection =
+  document.getElementById("searchSection");
+
+const search =
+  document.getElementById("search");
+
+const movieSection =
+  document.getElementById("movies");
+
+const seriesSection =
+  document.getElementById("series");
+
+const englishSection =
+  document.getElementById("english");
+
+const koreanSection =
+  document.getElementById("korean");
+
+const hindiSection =
+  document.getElementById("hindi");
+
+const hero =
+  document.getElementById("hero");
+
+const menu =
+  document.getElementById("menu");
+
+const menuBtn =
+  document.getElementById("menuBtn");
+
+const resultTitle =
+  document.getElementById("resultTitle");
 
 const moreContainer =
   document.getElementById("moreContainer");
@@ -808,7 +856,8 @@ function toggleMenu(){
 
   menu.hidden = !menu.hidden;
 
-  menuBtn.textContent = menu.hidden ? "☰" : "✕";
+  menuBtn.textContent =
+    menu.hidden ? "☰" : "✕";
 
   menuBtn.setAttribute(
     "aria-expanded",
@@ -841,7 +890,8 @@ function showMovies(list, container){
 
   if(list.length === 0){
 
-    const message = document.createElement("p");
+    const message =
+      document.createElement("p");
 
     message.className = "coming-soon";
     message.textContent = "No movies found.";
@@ -854,18 +904,21 @@ function showMovies(list, container){
 
   list.forEach(movie=>{
 
-    const card = document.createElement("a");
+    const card =
+      document.createElement("a");
 
     card.className = "movie";
     card.href = movie.page;
 
-    const image = document.createElement("img");
+    const image =
+      document.createElement("img");
 
     image.src = movie.poster;
     image.alt = movie.title;
     image.loading = "lazy";
 
-    const title = document.createElement("p");
+    const title =
+      document.createElement("p");
 
     title.textContent = movie.title;
 
@@ -878,6 +931,16 @@ function showMovies(list, container){
 
 }
 
+/* SEPARATE MOVIES AND TV SERIES */
+
+const allMovies = movies.filter(movie=>
+  movie.type !== "Series"
+);
+
+const tvSeries = movies.filter(movie=>
+  movie.type === "Series"
+);
+
 /* LATEST MOVIES */
 /* First 12, then 8 at a time */
 
@@ -886,12 +949,12 @@ let latestVisible = 12;
 function renderLatestMovies(){
 
   showMovies(
-    movies.slice(0,latestVisible),
+    allMovies.slice(0,latestVisible),
     grid
   );
 
   latestMoreContainer.hidden =
-    latestVisible >= movies.length;
+    latestVisible >= allMovies.length;
 
 }
 
@@ -903,12 +966,28 @@ function loadMoreLatest(){
 
 }
 
+/* TV SERIES */
+
+function renderTVSeries(){
+
+  if(tvSeries.length === 0){
+
+    seriesGrid.innerHTML =
+      '<p class="coming-soon">Coming soon...</p>';
+
+    return;
+
+  }
+
+  showMovies(tvSeries,seriesGrid);
+
+}
+
 /* ENGLISH MOVIES */
 /* First 8, then 8 at a time */
 
-const englishMovies = movies.filter(movie=>
-  movie.language === "English" &&
-  movie.type !== "Series"
+const englishMovies = allMovies.filter(movie=>
+  movie.language === "English"
 );
 
 const moviesPerPage = 8;
@@ -948,7 +1027,7 @@ function loadMoreMovies(){
 
 /* KOREAN MOVIES */
 
-const koreanMovies = movies.filter(movie=>
+const koreanMovies = allMovies.filter(movie=>
   movie.language === "Korean"
 );
 
@@ -987,7 +1066,7 @@ function loadMoreKorean(){
 
 /* HINDI MOVIES */
 
-const hindiMovies = movies.filter(movie=>
+const hindiMovies = allMovies.filter(movie=>
   movie.language === "Hindi"
 );
 
@@ -1069,11 +1148,12 @@ function showAllMovies(){
 
 }
 
-/* SEARCH MOVIES */
+/* SEARCH MOVIES AND SERIES */
 
 search.addEventListener("input",function(){
 
-  const value = this.value.trim().toLowerCase();
+  const value =
+    this.value.trim().toLowerCase();
 
   closeMenu();
 
@@ -1087,7 +1167,8 @@ search.addEventListener("input",function(){
 
   hideHomeSections();
 
-  resultTitle.textContent = "🔍 Search Results";
+  resultTitle.textContent =
+    "🔍 Search Results";
 
   const filtered = movies.filter(movie=>
     movie.title.toLowerCase().includes(value)
@@ -1111,7 +1192,8 @@ function filterGenre(genre){
 
   hideHomeSections();
 
-  resultTitle.textContent = "🎬 " + genre + " Movies";
+  resultTitle.textContent =
+    "🎬 " + genre + " Movies & Series";
 
   showMovies(filtered,searchGrid);
 
@@ -1121,28 +1203,10 @@ function filterGenre(genre){
 
 }
 
-/* TV SERIES */
-
-const seriesGrid = document.getElementById("seriesGrid");
-
-const tvSeries = movies.filter(movie=>
-  movie.type === "Series"
-);
-
-if(tvSeries.length > 0){
-
-  showMovies(tvSeries,seriesGrid);
-
-}else{
-
-  seriesGrid.innerHTML =
-    '<p class="coming-soon">Coming soon...</p>';
-
-}
-
 /* INITIALIZE WEBSITE */
 
 renderLatestMovies();
+renderTVSeries();
 renderEnglishMovies();
 renderKoreanMovies();
 renderHindiMovies();
