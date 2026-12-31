@@ -146,6 +146,19 @@ const movies = [
     page:"the-nun.html",
     language:"English",
     genres:["Horror","Thriller"]
+  },
+
+  // TV SERIES
+
+  {
+    title:"Chucky: Season 1",
+    poster:"posters/chuckys1.jpg",
+    page:"chuckys1.html",
+    language:"English",
+    type:"Series",
+    genres:["Horror","Thriller","Crime"]
   }
 
+];
+  
 ];
