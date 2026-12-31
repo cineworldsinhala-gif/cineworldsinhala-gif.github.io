@@ -1088,21 +1088,38 @@ search.addEventListener("input",function(){
 
   resultTitle.textContent = "🔍 Search Results";
 
-  const filtered = movies.filter(movie=>
-    movie.title.toLowerCase().includes(value)
-  );
-
-  showMovies(filtered,searchGrid);
-
-});
-
-/* GENRE FILTER */
+  /* GENRE FILTER */
 
 function filterGenre(genre){
 
   closeMenu();
-
   search.value = "";
 
   const filtered = movies.filter(movie=>
-    
+    Array.isArray(movie.genres) &&
+    movie.genres.includes(genre)
+  );
+
+  hideHomeSections();
+
+  resultTitle.textContent = "🎬 " + genre + " Movies";
+
+  showMovies(filtered,searchGrid);
+
+  searchSection.scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+/* INITIALIZE WEBSITE */
+
+renderLatestMovies();
+renderEnglishMovies();
+renderKoreanMovies();
+renderHindiMovies();
+
+</script>
+
+</body>
+</html>
