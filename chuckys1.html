@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Chucky Season 1 Sinhala Subtitles | CineWorldSinhala</title>
+
+<meta name="description" content="Watch Chucky Season 1, download Sinhala subtitles, explore episode information and story at CineWorldSinhala.">
+
+<meta name="keywords" content="Chucky, Chucky Season 1, Chucky Sinhala Subtitles, Sinhala TV Series, CineWorldSinhala">
+
+<meta name="robots" content="index, follow">
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<style>
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:#031638;
+  color:white;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+header{
+  background:#071329;
+  padding:15px;
+  text-align:center;
+  border-bottom:2px solid #2585ff;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  color:#2585ff;
+  font-size:24px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.logo span{
+  color:white;
+}
+
+/* BANNER */
+
+.banner{
+  height:350px;
+  background:
+    linear-gradient(transparent,#031638),
+    url('banners/chukeys1-banner.jpg') center/cover;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:15px;
+}
+
+.movie-header{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.poster{
+  width:180px;
+  max-width:65%;
+  border-radius:12px;
+  border:2px solid #2585ff;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+h1{
+  color:white;
+  margin-top:10px;
+  font-size:30px;
+}
+
+h2{
+  color:#2585ff;
+  font-size:22px;
+  margin-bottom:12px;
+}
+
+.story{
+  color:white;
+  margin-bottom:25px;
+  text-align:justify;
+}
+
+/* INFORMATION BOX */
+
+.info-box{
+  background:#102b50;
+  border:1px solid #2585ff;
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:20px;
+}
+
+.info-box p{
+  margin:8px 0;
+}
+
+/* SEASON BUTTONS */
+
+.season-buttons{
+  display:flex;
+  gap:10px;
+  margin:15px 0 20px;
+}
+
+.season-buttons a{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#071329;
+  color:white;
+  border:1px solid #2585ff;
+  padding:13px 5px;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.season-buttons a:hover{
+  background:#1266d5;
+}
+
+.season-buttons a.active{
+  background:#2585ff;
+  color:white;
+  box-shadow:0 3px 12px rgba(37,133,255,0.35);
+}
+
+/* EPISODE GRID */
+
+.episode-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.episode-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#071a38;
+  border:1px solid #2585ff;
+  border-radius:10px;
+  color:white;
+  padding:14px 10px;
+  min-height:90px;
+  cursor:pointer;
+  font-family:inherit;
+  transition:0.2s;
+}
+
+.episode-btn:hover{
+  background:#1266d5;
+  transform:translateY(-2px);
+}
+
+.episode-btn.active{
+  background:#2585ff;
+  border-color:white;
+  box-shadow:0 3px 12px rgba(37,133,255,0.4);
+}
+
+.episode-number{
+  font-size:18px;
+  font-weight:bold;
+}
+
+.episode-name{
+  font-size:13px;
+  font-weight:normal;
+  margin-top:4px;
+  line-height:1.4;
+  text-align:center;
+}
+
+/* EPISODE DETAILS */
+
+.episode-details{
+  background:#071a38;
+  border:1px solid #2585ff;
+  border-radius:12px;
+  padding:18px;
+  margin-top:20px;
+  scroll-margin-top:85px;
+}
+
+.episode-details h3{
+  color:white;
+  font-size:21px;
+  margin-bottom:5px;
+}
+
+.episode-title{
+  color:#9db9de;
+  margin-bottom:15px;
+  font-size:15px;
+}
+
+/* SUBTITLES DOWNLOAD */
+
+.download{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#2585ff;
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  padding:15px;
+  border-radius:9px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:12px;
+  margin-bottom:10px;
+  transition:0.2s;
+}
+
+.download:hover{
+  background:#1266d5;
+}
+
+/* HELP CENTER BUTTON */
+
+.help-btn{
+  display:block;
+  width:fit-content;
+  background:linear-gradient(135deg,#ff4545,#c70000);
+  color:white !important;
+  padding:10px 20px;
+  border:1px solid #ff6262;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  margin:12px auto 20px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(255,0,0,0.3);
+  transition:0.2s;
+}
+
+.help-btn:hover{
+  background:linear-gradient(135deg,#e52e2e,#a80000);
+  transform:translateY(-2px);
+}
+
+/* PLAYER BUTTONS */
+
+.player-buttons{
+  display:flex;
+  gap:8px;
+  margin:15px 0;
+}
+
+.player-buttons button{
+  flex:1;
+  background:#2585ff;
+  color:white;
+  border:2px solid transparent;
+  padding:12px 5px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  font-family:inherit;
+  transition:0.2s;
+}
+
+.player-buttons button:hover{
+  background:#1266d5;
+}
+
+.player-buttons button.active{
+  background:#071329;
+  border-color:#2585ff;
+}
+
+.player{
+  margin-top:15px;
+}
+
+.player h3{
+  color:white;
+  margin-bottom:10px;
+}
+
+iframe{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:10px;
+  background:#071329;
+}
+
+/* HOME BUTTON */
+
+.home{
+  display:block;
+  text-align:center;
+  background:#102b50;
+  border:1px solid #2585ff;
+  color:white;
+  padding:12px;
+  border-radius:8px;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.home:hover{
+  background:#2585ff;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#9db9de;
+  background:#071329;
+  margin-top:20px;
+}
+
+[hidden]{
+  display:none !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px){
+
+  .banner{
+    height:180px;
+  }
+
+  .container{
+    padding:12px;
+  }
+
+  h1{
+    font-size:24px;
+  }
+
+  h2{
+    font-size:19px;
+  }
+
+  .info-box{
+    padding:12px;
+  }
+
+  .logo{
+    font-size:20px;
+  }
+
+  .season-buttons{
+    gap:6px;
+  }
+
+  .season-buttons a{
+    font-size:14px;
+  }
+
+  .episode-grid{
+    gap:8px;
+  }
+
+  .episode-btn{
+    padding:10px 6px;
+    min-height:85px;
+  }
+
+  .episode-number{
+    font-size:16px;
+  }
+
+  .episode-name{
+    font-size:12px;
+  }
+
+  .episode-details{
+    padding:12px;
+  }
+
+  .download{
+    font-size:15px;
+    padding:13px;
+  }
+
+  .help-btn{
+    font-size:13px;
+    padding:8px 16px;
+  }
+
+  .player-buttons button{
+    font-size:13px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <a href="index.html" class="logo">
+    CINEWORLD<span>SINHALA</span>
+  </a>
+</header>
+
+<!-- BANNER -->
+
+<div class="banner"></div>
+
+<div class="container">
+
+  <!-- POSTER -->
+
+  <div class="movie-header">
+
+    <img class="poster"
+         src="posters/chuckys1.jpg"
+         alt="Chucky Season 1 Sinhala Subtitles">
+
+    <h1>Chucky: Season 1</h1>
+
+  </div>
+
+  <!-- SERIES STORY -->
+
+  <h2>📖 කතාමාලාවේ කතාව</h2>
+
+  <div class="story">
+
+    ජේක් කියන්නේ බෝනික්කන් එකතු කිරීමට
+    කැමති තරුණයෙක්.
+
+    <br><br>
+
+    එක් දිනක පැරණි භාණ්ඩ අලෙවියකින් ඔහු ඉතා අඩු
+    මුදලකට පැරණි බෝනික්කෙකු මිලදී ගන්නවා.
+    මුලදී සාමාන්‍ය බෝනික්කෙකු ලෙස පෙනුණත්,
+    එම බෝනික්කා තුළ සැඟවී සිටින්නේ චකී නම්
+    භයානක ආත්මයක්.
+
+    <br><br>
+
+    චකී ජේක්ගේ නිවසට පැමිණීමත් සමඟ නගරය තුළ
+    අභිරහස් හා බියජනක සිදුවීම් රැසක් ආරම්භ වෙනවා.
+    ජේක්ගේ සමීපතමයන් පවා මෙම අද්භූත සිදුවීම්වලට
+    මුහුණ දෙන අතර, කිසිවෙකුත් බෝනික්කා පිටුපස
+    ඇති සත්‍යය විශ්වාස කරන්නේ නැහැ.
+
+    <br><br>
+
+    මේ අතර චකීගේ අතීතයට සම්බන්ධ පුද්ගලයන්
+    කිහිපදෙනෙකු නැවතත් මතුවීමත් සමඟ ඔහුගේ
+    සැඟවුණු අරමුණු පිළිබඳ අභිරහස තවත් වැඩි වෙනවා.
+
+    <br><br>
+
+    චකී ඇත්තටම ජේක්ගේ නිවසට පැමිණියේ ඇයි?
+    ඔහුගේ සැබෑ අරමුණ කුමක්ද?
+    මේ භයානක බෝනික්කාගෙන් තම නගරය
+    බේරාගැනීමට ජේක්ට හැකි වේවිද?
+
+    <br><br>
+
+    ඉතින් ඒක දැනගන්න Season 1 එක බලන්නම වෙනවා.
+
+  </div>
+
+  <!-- SERIES INFORMATION -->
+
+  <div class="info-box">
+
+    <h2>🎬 කතාමාලාවේ විස්තර</h2>
+
+    <p><b>නම:</b> Chucky: Season 1</p>
+
+    <p><b>නිකුත් වූ වර්ෂය:</b> 2021</p>
+
+    <p><b>වර්ගය:</b> Thriller, Crime, Horror</p>
+
+    <p><b>නිර්මාණය:</b> Don Mancini</p>
+
+    <p><b>නිෂ්පාදනය:</b> Universal Content Productions</p>
+
+    <p><b>භාෂාව:</b> English</p>
+
+    <p><b>Episodes:</b> 8</p>
+
+  </div>
+
+  <!-- SEASON SELECTOR -->
+
+  <div class="info-box">
+
+    <h2>📺 Number of Seasons</h2>
+
+    <div class="season-buttons">
+
+      <a href="chucky.html" class="active">
+        Season 1
+      </a>
+
+      <a href="chucky-s2.html">
+        Season 2
+      </a>
+
+      <a href="chucky-s3.html">
+        Season 3
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- EPISODES -->
+
+  <div class="info-box">
+
+    <h2>🎞️ Season 1 - Episodes</h2>
+
+    <div class="episode-grid" id="episode-grid">
+    </div>
+
+    <!-- SELECTED EPISODE -->
+
+    <div class="episode-details"
+         id="episode-details"
+         hidden>
+
+      <h3 id="selected-episode"></h3>
+
+      <p class="episode-title"
+         id="selected-title"></p>
+
+      <!-- SUBTITLES DOWNLOAD -->
+
+      <a class="download"
+         id="subtitle-link"
+         download>
+        📥 Download Sinhala Subtitles
+      </a>
+
+      <!-- HELP CENTER -->
+
+      <a href="helpcenter/help-center.html"
+         class="help-btn">
+        ❓ How to add subtitles
+      </a>
+
+      <!-- ONLINE WATCH -->
+
+      <h2>▶ Online Watch</h2>
+
+      <div class="player-buttons">
+
+        <button type="button"
+                onclick="showPlayer(1)">
+          ▶ Player 1
+        </button>
+
+        <button type="button"
+                onclick="showPlayer(2)">
+          ▶ Player 2
+        </button>
+
+        <button type="button"
+                onclick="showPlayer(3)">
+          ▶ Player 3
+        </button>
+
+      </div>
+
+      <div class="player"
+           id="player-container"
+           hidden>
+
+        <h3 id="player-title"></h3>
+
+        <iframe
+          id="video-player"
+          title="Chucky Season 1 Video Player"
+          allow="fullscreen; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BACK TO HOME -->
+
+  <a href="index.html" class="home">
+    🏠 Back to Home
+  </a>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  © 2026 CineWorldSinhala
+</footer>
+
+<script>
+
+/* EPISODE DATA */
+
+const episodes = [
+
+  {
+    number:1,
+    title:"Death by Misadventure"
+  },
+
+  {
+    number:2,
+    title:"Give Me Something Good to Eat"
+  },
+
+  {
+    number:3,
+    title:"I Like to Be Hugged"
+  },
+
+  {
+    number:4,
+    title:"Just Let Go"
+  },
+
+  {
+    number:5,
+    title:"Little Little Lies"
+  },
+
+  {
+    number:6,
+    title:"Cape Queer"
+  },
+
+  {
+    number:7,
+    title:"Twice the Grieving, Double the Loss"
+  },
+
+  {
+    number:8,
+    title:"An Affair to Dismember"
+  }
+
+];
+
+let currentEpisode = 0;
+
+const episodeGrid =
+  document.getElementById("episode-grid");
+
+const episodeDetails =
+  document.getElementById("episode-details");
+
+const playerContainer =
+  document.getElementById("player-container");
+
+const videoPlayer =
+  document.getElementById("video-player");
+
+/* CREATE EPISODE BUTTONS */
+
+episodes.forEach(function(episode){
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+
+  button.className = "episode-btn";
+
+  button.dataset.episode = episode.number;
+
+  const number = document.createElement("span");
+
+  number.className = "episode-number";
+
+  number.textContent =
+    "▶ Episode " + episode.number;
+
+  const name = document.createElement("span");
+
+  name.className = "episode-name";
+
+  name.textContent = episode.title;
+
+  button.appendChild(number);
+
+  button.appendChild(name);
+
+  button.addEventListener("click",function(){
+
+    showEpisode(episode.number);
+
+  });
+
+  episodeGrid.appendChild(button);
+
+});
+
+/* STOP CURRENT PLAYER */
+
+function stopPlayer(){
+
+  videoPlayer.removeAttribute("src");
+
+  playerContainer.hidden = true;
+
+  document.getElementById("player-title")
+    .textContent = "";
+
+  document.querySelectorAll(".player-buttons button")
+    .forEach(function(button){
+
+      button.classList.remove("active");
+
+    });
+
+}
+
+/* EPISODE SELECTOR */
+
+function showEpisode(number){
+
+  const episode = episodes.find(function(item){
+
+    return item.number === number;
+
+  });
+
+  if(!episode){
+    return;
+  }
+
+  stopPlayer();
+
+  currentEpisode = number;
+
+  document.getElementById("selected-episode")
+    .textContent = "🎬 Episode " + number;
+
+  document.getElementById("selected-title")
+    .textContent = episode.title;
+
+  const subtitleFile =
+    "chuckys1e" + number + ".srt";
+
+  const subtitleLink =
+    document.getElementById("subtitle-link");
+
+  subtitleLink.href =
+    "tvssubtitles/" + subtitleFile;
+
+  subtitleLink.download = subtitleFile;
+
+  document.querySelectorAll(".episode-btn")
+    .forEach(function(button){
+
+      button.classList.toggle(
+        "active",
+        Number(button.dataset.episode) === number
+      );
+
+    });
+
+  episodeDetails.hidden = false;
+
+  episodeDetails.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+
+}
+
+/* PLAYER URLS */
+
+function getPlayerUrl(number){
+
+  const episode = currentEpisode;
+
+  const players = {
+
+    1:
+    "https://bingeapi.st/embed/tv/tt8388390/1/"
+    + episode,
+
+    2:
+    "https://keepfast.st/embed/tv/tt8388390/1/"
+    + episode,
+
+    3:
+    "https://embedmaster.link/tv/tt8388390/1/"
+    + episode
+    + "?skin=onyx&welcome_page=on&autoplay=off"
+
+  };
+
+  return players[number];
+
+}
+
+/* PLAYER SELECTOR */
+
+function showPlayer(number){
+
+  if(!currentEpisode){
+    return;
+  }
+
+  const url = getPlayerUrl(number);
+
+  if(!url){
+    return;
+  }
+
+  videoPlayer.src = url;
+
+  document.getElementById("player-title")
+    .textContent =
+      "▶ Episode " + currentEpisode +
+      " - Player " + number;
+
+  playerContainer.hidden = false;
+
+  document.querySelectorAll(".player-buttons button")
+    .forEach(function(button,index){
+
+      button.classList.toggle(
+        "active",
+        index === number - 1
+      );
+
+    });
+
+  playerContainer.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
