@@ -14,7 +14,6 @@
 <link rel="apple-touch-icon" href="favicon.png">
 
 <style>
-
 *{
   box-sizing:border-box;
   margin:0;
@@ -25,6 +24,10 @@ body{
   background:#031638;
   color:white;
   font-family:Arial,sans-serif;
+}
+
+[hidden]{
+  display:none !important;
 }
 
 /* HEADER */
@@ -154,9 +157,8 @@ header{
   padding:25px;
   opacity:0;
   visibility:hidden;
-  transition:
-    opacity 0.8s ease-in-out,
-    visibility 0.8s;
+  transition:opacity 0.8s ease-in-out,
+             visibility 0.8s;
 }
 
 .hero-slide.active{
@@ -199,7 +201,7 @@ header{
   background:#0065df;
 }
 
-/* BANNER INDICATORS */
+/* BANNER DOTS */
 
 .banner-dots{
   position:absolute;
@@ -223,10 +225,6 @@ header{
   background:#2585ff;
   width:22px;
   border-radius:10px;
-}
-
-[hidden]{
-  display:none !important;
 }
 
 /* SECTIONS */
@@ -277,7 +275,7 @@ h2{
   font-size:13px;
 }
 
-/* MORE MOVIES BUTTONS */
+/* MORE BUTTON */
 
 .more-container{
   display:flex;
@@ -381,7 +379,6 @@ footer{
   }
 
 }
-
 </style>
 </head>
 
@@ -427,20 +424,20 @@ footer{
     </a>
 
     <a href="#korean" onclick="showAllMovies()">
-  🇰🇷 Korean Movies
-</a>
+      🇰🇷 Korean Movies
+    </a>
 
-<a href="#hindi" onclick="showAllMovies()">
-  🇮🇳 Hindi Movies
-</a>
-
-    
+    <a href="#hindi" onclick="showAllMovies()">
+      🇮🇳 Hindi Movies
+    </a>
 
     <!-- GENRE BUTTONS -->
 
     <div class="genres">
 
-      <button onclick="showAllMovies()">All</button>
+      <button onclick="showAllMovies()">
+        All
+      </button>
 
       <button onclick="filterGenre('Thriller')">
         Thriller
@@ -468,6 +465,10 @@ footer{
 
       <button onclick="filterGenre('Horror')">
         Horror
+      </button>
+
+      <button onclick="filterGenre('Animation')">
+        Animation
       </button>
 
     </div>
@@ -650,7 +651,6 @@ footer{
        id="moreContainer" hidden>
 
     <button class="more-btn"
-            id="moreBtn"
             onclick="loadMoreMovies()">
       More Movies ▼
     </button>
@@ -710,14 +710,10 @@ footer{
 /* AUTO SLIDING BANNER SYSTEM */
 
 const slides = document.querySelectorAll(".hero-slide");
-
 const dots = document.querySelectorAll(".banner-dot");
 
 let currentBanner = 0;
-
 let bannerTimer;
-
-/* 6000 milliseconds = 6 seconds */
 
 const bannerDuration = 6000;
 
@@ -732,7 +728,6 @@ function showBanner(index){
   });
 
   slides[index].classList.add("active");
-
   dots[index].classList.add("active");
 
   currentBanner = index;
@@ -761,15 +756,11 @@ function startBannerTimer(){
 function goToBanner(index){
 
   showBanner(index);
-
   startBannerTimer();
 
 }
 
-/* START BANNER SLIDER */
-
 showBanner(0);
-
 startBannerTimer();
 
 /* MOVIE LIST */
@@ -818,7 +809,7 @@ const movies = [
   },
 
   {
-    title:"Falling for christmas",
+    title:"Falling for Christmas",
     poster:"posters/fallingforchristmas.jpg",
     page:"fallingforchristmas.html",
     language:"English",
@@ -895,6 +886,8 @@ const movies = [
 
 const grid = document.getElementById("movieGrid");
 const englishGrid = document.getElementById("englishGrid");
+const koreanGrid = document.getElementById("koreanGrid");
+const hindiGrid = document.getElementById("hindiGrid");
 const searchGrid = document.getElementById("searchGrid");
 
 const searchSection = document.getElementById("searchSection");
@@ -903,6 +896,8 @@ const search = document.getElementById("search");
 const movieSection = document.getElementById("movies");
 const seriesSection = document.getElementById("series");
 const englishSection = document.getElementById("english");
+const koreanSection = document.getElementById("korean");
+const hindiSection = document.getElementById("hindi");
 
 const hero = document.getElementById("hero");
 
@@ -915,6 +910,12 @@ const moreContainer =
 
 const latestMoreContainer =
   document.getElementById("latestMoreContainer");
+
+const koreanMore =
+  document.getElementById("koreanMoreContainer");
+
+const hindiMore =
+  document.getElementById("hindiMoreContainer");
 
 /* MENU OPEN AND CLOSE */
 
@@ -943,7 +944,6 @@ function closeMenu(){
   menuBtn.textContent = "☰";
 
   menuBtn.setAttribute("aria-expanded","false");
-
   menuBtn.setAttribute("aria-label","Open menu");
 
 }
@@ -956,7 +956,12 @@ function showMovies(list, container){
 
   if(list.length === 0){
 
-    container.textContent = "No movies found.";
+    const message = document.createElement("p");
+
+    message.className = "coming-soon";
+    message.textContent = "No movies found.";
+
+    container.appendChild(message);
 
     return;
 
@@ -967,15 +972,20 @@ function showMovies(list, container){
     const card = document.createElement("a");
 
     card.className = "movie";
-
     card.href = movie.page;
 
-    card.innerHTML = `
-      <img src="${movie.poster}"
-           alt="${movie.title}"
-           loading="lazy">
-      <p>${movie.title}</p>
-    `;
+    const image = document.createElement("img");
+
+    image.src = movie.poster;
+    image.alt = movie.title;
+    image.loading = "lazy";
+
+    const title = document.createElement("p");
+
+    title.textContent = movie.title;
+
+    card.appendChild(image);
+    card.appendChild(title);
 
     container.appendChild(card);
 
@@ -1021,6 +1031,17 @@ let visibleMovies = moviesPerPage;
 
 function renderEnglishMovies(){
 
+  if(englishMovies.length === 0){
+
+    englishGrid.innerHTML =
+      '<p class="coming-soon">Coming soon...</p>';
+
+    moreContainer.hidden = true;
+
+    return;
+
+  }
+
   showMovies(
     englishMovies.slice(0,visibleMovies),
     englishGrid
@@ -1039,106 +1060,9 @@ function loadMoreMovies(){
 
 }
 
-/* RESET RESULTS */
-
-function resetResults(){
-
-  searchSection.hidden = true;
-
-  movieSection.hidden = false;
-
-  seriesSection.hidden = false;
-
-  englishSection.hidden = false;
-
-  hero.hidden = false;
-
-  searchGrid.innerHTML = "";
-
-}
-
-/* SHOW ALL MOVIES */
-
-function showAllMovies(){
-
-  search.value = "";
-
-  resetResults();
-
-  closeMenu();
-
-}
-
-/* SEARCH MOVIES */
-
-search.addEventListener("input",function(){
-
-  const value = this.value.trim().toLowerCase();
-
-  closeMenu();
-
-  if(value === ""){
-
-    resetResults();
-
-    return;
-
-  }
-
-  searchSection.hidden = false;
-
-  movieSection.hidden = true;
-
-  seriesSection.hidden = true;
-
-  englishSection.hidden = true;
-
-  hero.hidden = true;
-
-  resultTitle.textContent = "🔍 Search Results";
-
-  const filtered = movies.filter(movie=>
-    movie.title.toLowerCase().includes(value)
-  );
-
-  showMovies(filtered, searchGrid);
-
-});
-
-/* GENRE FILTER */
-
-function filterGenre(genre){
-
-  closeMenu();
-
-  search.value = "";
-
-  const filtered = movies.filter(movie=>
-    movie.genres.includes(genre)
-  );
-
-  hero.hidden = true;
-
-  movieSection.hidden = true;
-
-  seriesSection.hidden = true;
-
-  englishSection.hidden = true;
-
-  searchSection.hidden = false;
-
-  resultTitle.textContent = "🎬 " + genre + " Movies";
-
-  showMovies(filtered, searchGrid);
-
-  searchSection.scrollIntoView({
-    behavior:"smooth"
-  });
-
-}
 /* KOREAN MOVIES */
 
-const koreanMovies = movies.filter(movie =>
+const koreanMovies = movies.filter(movie=>
   movie.language === "Korean"
 );
 
@@ -1146,15 +1070,10 @@ let koreanVisible = 8;
 
 function renderKoreanMovies(){
 
-  const koreanGrid =
-    document.getElementById("koreanGrid");
-
-  const koreanMore =
-    document.getElementById("koreanMoreContainer");
-
   if(koreanMovies.length === 0){
 
-    koreanGrid.textContent = "Coming soon...";
+    koreanGrid.innerHTML =
+      '<p class="coming-soon">Coming soon...</p>';
 
     koreanMore.hidden = true;
 
@@ -1180,10 +1099,9 @@ function loadMoreKorean(){
 
 }
 
-
 /* HINDI MOVIES */
 
-const hindiMovies = movies.filter(movie =>
+const hindiMovies = movies.filter(movie=>
   movie.language === "Hindi"
 );
 
@@ -1191,15 +1109,10 @@ let hindiVisible = 8;
 
 function renderHindiMovies(){
 
-  const hindiGrid =
-    document.getElementById("hindiGrid");
-
-  const hindiMore =
-    document.getElementById("hindiMoreContainer");
-
   if(hindiMovies.length === 0){
 
-    hindiGrid.textContent = "Coming soon...";
+    hindiGrid.innerHTML =
+      '<p class="coming-soon">Coming soon...</p>';
 
     hindiMore.hidden = true;
 
@@ -1225,21 +1138,86 @@ function loadMoreHindi(){
 
 }
 
+/* RESET RESULTS */
 
-/* LOAD NEW SECTIONS */
+function resetResults(){
 
-renderKoreanMovies();
+  searchSection.hidden = true;
 
-renderHindiMovies();
-/* LOAD LATEST MOVIES */
+  movieSection.hidden = false;
+  seriesSection.hidden = false;
+  englishSection.hidden = false;
+  koreanSection.hidden = false;
+  hindiSection.hidden = false;
 
-renderLatestMovies();
+  hero.hidden = false;
 
-/* LOAD ENGLISH MOVIES */
+  searchGrid.innerHTML = "";
 
-renderEnglishMovies();
+}
 
-</script>
+/* HIDE HOME SECTIONS */
 
-</body>
-</html>
+function hideHomeSections(){
+
+  hero.hidden = true;
+
+  movieSection.hidden = true;
+  seriesSection.hidden = true;
+  englishSection.hidden = true;
+  koreanSection.hidden = true;
+  hindiSection.hidden = true;
+
+  searchSection.hidden = false;
+
+}
+
+/* SHOW ALL MOVIES */
+
+function showAllMovies(){
+
+  search.value = "";
+
+  resetResults();
+  closeMenu();
+
+}
+
+/* SEARCH MOVIES */
+
+search.addEventListener("input",function(){
+
+  const value = this.value.trim().toLowerCase();
+
+  closeMenu();
+
+  if(value === ""){
+
+    resetResults();
+
+    return;
+
+  }
+
+  hideHomeSections();
+
+  resultTitle.textContent = "🔍 Search Results";
+
+  const filtered = movies.filter(movie=>
+    movie.title.toLowerCase().includes(value)
+  );
+
+  showMovies(filtered,searchGrid);
+
+});
+
+/* GENRE FILTER */
+
+function filterGenre(genre){
+
+  closeMenu();
+
+  search.value = "";
+
+  const filtered = movies.filter(movie=>
+    
