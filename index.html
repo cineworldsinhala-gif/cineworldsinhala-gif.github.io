@@ -1136,7 +1136,101 @@ function filterGenre(genre){
   });
 
 }
+/* KOREAN MOVIES */
 
+const koreanMovies = movies.filter(movie =>
+  movie.language === "Korean"
+);
+
+let koreanVisible = 8;
+
+function renderKoreanMovies(){
+
+  const koreanGrid =
+    document.getElementById("koreanGrid");
+
+  const koreanMore =
+    document.getElementById("koreanMoreContainer");
+
+  if(koreanMovies.length === 0){
+
+    koreanGrid.textContent = "Coming soon...";
+
+    koreanMore.hidden = true;
+
+    return;
+
+  }
+
+  showMovies(
+    koreanMovies.slice(0,koreanVisible),
+    koreanGrid
+  );
+
+  koreanMore.hidden =
+    koreanVisible >= koreanMovies.length;
+
+}
+
+function loadMoreKorean(){
+
+  koreanVisible += 8;
+
+  renderKoreanMovies();
+
+}
+
+
+/* HINDI MOVIES */
+
+const hindiMovies = movies.filter(movie =>
+  movie.language === "Hindi"
+);
+
+let hindiVisible = 8;
+
+function renderHindiMovies(){
+
+  const hindiGrid =
+    document.getElementById("hindiGrid");
+
+  const hindiMore =
+    document.getElementById("hindiMoreContainer");
+
+  if(hindiMovies.length === 0){
+
+    hindiGrid.textContent = "Coming soon...";
+
+    hindiMore.hidden = true;
+
+    return;
+
+  }
+
+  showMovies(
+    hindiMovies.slice(0,hindiVisible),
+    hindiGrid
+  );
+
+  hindiMore.hidden =
+    hindiVisible >= hindiMovies.length;
+
+}
+
+function loadMoreHindi(){
+
+  hindiVisible += 8;
+
+  renderHindiMovies();
+
+}
+
+
+/* LOAD NEW SECTIONS */
+
+renderKoreanMovies();
+
+renderHindiMovies();
 /* LOAD LATEST MOVIES */
 
 renderLatestMovies();
