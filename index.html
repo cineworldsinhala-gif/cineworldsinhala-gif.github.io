@@ -1120,6 +1120,25 @@ function filterGenre(genre){
 
 }
 
+/* TV SERIES */
+
+const seriesGrid = document.getElementById("seriesGrid");
+
+const tvSeries = movies.filter(movie=>
+  movie.type === "Series"
+);
+
+if(tvSeries.length > 0){
+
+  showMovies(tvSeries,seriesGrid);
+
+}else{
+
+  seriesGrid.innerHTML =
+    '<p class="coming-soon">Coming soon...</p>';
+
+}
+
 /* INITIALIZE WEBSITE */
 
 renderLatestMovies();
