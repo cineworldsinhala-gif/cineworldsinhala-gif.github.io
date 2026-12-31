@@ -907,7 +907,8 @@ function loadMoreLatest(){
 /* First 8, then 8 at a time */
 
 const englishMovies = movies.filter(movie=>
-  movie.language === "English"
+  movie.language === "English" &&
+  movie.type !== "Series"
 );
 
 const moviesPerPage = 8;
