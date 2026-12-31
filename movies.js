@@ -72,6 +72,8 @@ const movies = [
     genres:["Horror"]
   },
 
+  // KOREAN MOVIES
+
   {
     title:"Project Silence",
     poster:"posters/projectsilence.jpg",
@@ -87,8 +89,8 @@ const movies = [
     language:"Korean",
     genres:["Horror","Action","Thriller"]
   },
-  
-    {
+
+  {
     title:"Train to Busan",
     poster:"posters/traintobusan.jpg",
     page:"traintobusan.html",
@@ -97,13 +99,15 @@ const movies = [
   },
 
   {
-    title:"hope",
+    title:"Hope",
     poster:"posters/hope.jpg",
     page:"hope.html",
     language:"Korean",
     genres:["Action","Thriller"]
   },
-  
+
+  // ENGLISH MOVIES
+
   {
     title:"My Secret Santa",
     poster:"posters/mysecretsanta.jpg",
