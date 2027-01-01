@@ -57,6 +57,22 @@ const movies = [
   },
 
   {
+    title:"The Conjuring 4",
+    poster:"posters/conjuring4.jpg",
+    page:"conjuring4.html",
+    language:"English",
+    genres:["Horror"]
+  },
+  
+  {
+    title:"The Conjuring 3",
+    poster:"posters/conjuring3.jpg",
+    page:"conjuring3.html",
+    language:"English",
+    genres:["Horror"]
+  },
+  
+  {
     title:"The Conjuring 2",
     poster:"posters/conjuring2.jpg",
     page:"conjuring2.html",
@@ -124,6 +140,22 @@ const movies = [
     genres:["Romance","Comedy"]
   },
 
+  {
+    title:"Jumanji The Next Level",
+    poster:"posters/jumanji2.jpg",
+    page:"jumanji2.html",
+    language:"English",
+    genres:["Action","Comedy","Adventure"]
+  },
+
+  {
+    title:"Jumanji Welcome to Jungle",
+    poster:"posters/jumanji1.jpg",
+    page:"jumanji1.html",
+    language:"English",
+    genres:["Action","Comedy","Adventure"]
+  },
+  
   {
     title:"Where the Crawdads Sing",
     poster:"posters/wherethecowdadssing.jpg",
