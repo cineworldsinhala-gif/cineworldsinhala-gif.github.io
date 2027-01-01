@@ -1,8 +1,6 @@
 ﻿1
 00:00:00,001 --> 00:00:45,866
-<font color="#00ff40">♥♥ https://www.baiscope.lk වෙබ් අඩවිය වෙනුවෙන්  ♥♥</font>
-<font color="#00CED1">  ෴කනිෂ්කා පෙරේරා කළ උපසිරැසි නිර්මාණයක්෴ </font>
-<font color="#FFD700" face="Viner Hand ITC">෴ KANISHKA  PERERA  ෴</font>
+<font color="#00ff40">♥♥ cineworldsinhala වෙතින් නොමිලේ ලබා දෙන උපසිරැසි ගොනුවකි. ♥♥</font>
 
 2
 00:01:38,866 --> 00:01:40,866
@@ -4280,10 +4278,3 @@ SWAT කණ්ඩායම් පාලම කැඩුන තැන ඉන්�
 1009
 01:30:32,789 --> 01:30:36,654
 <i>...මාරාන්තික අනතුරක් සිදු කරමින් ජීවිත 100 කට වඩා වැඩි ප්‍රමාණයක් අහිමි වුනා.</i>
-
-1010
-01:31:41,678 --> 02:30:38,678
-<font color="#00ff40">♥♥ https://www.baiscope.lk වෙබ් අඩවිය වෙනුවෙන්  ♥♥</font>
-<font color="#00CED1">  ෴කනිෂ්කා පෙරේරා කළ උපසිරැසි නිර්මාණයක්෴ </font>
-<font color="#FFD700" face="Viner Hand ITC">෴ KANISHKA  PERERA  ෴</font>
-
